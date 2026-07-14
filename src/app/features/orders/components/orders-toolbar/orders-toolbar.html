@@ -1,0 +1,174 @@
+<div class="toolbar">
+
+  <!-- ── Row 1: Search + Live Status + Refresh ──────────────────────── -->
+  <div class="toolbar__row toolbar__row--top">
+
+    <!-- Search box -->
+    <app-search-box
+      class="toolbar__search"
+      placeholder="Search by order #, name, phone…"
+      ariaLabel="Search orders"
+      (searchChange)="onSearch($event)"
+    />
+
+    <!-- Spacer -->
+    <div class="toolbar__spacer"></div>
+
+    <!-- Live connection badge -->
+    <div
+      class="toolbar__status"
+      [class.toolbar__status--online]="isConnected()"
+      [class.toolbar__status--offline]="!isConnected()"
+      role="status"
+      [attr.aria-label]="isConnected() ? 'Connected — live updates active' : 'Offline — reconnecting'"
+    >
+      @if (isConnected()) {
+        <span class="toolbar__status-dot" aria-hidden="true"></span>
+        <lucide-icon [img]="WifiIcon" size="13" aria-hidden="true" />
+        <span>Live</span>
+      } @else {
+        <lucide-icon [img]="WifiOffIcon" size="13" aria-hidden="true" />
+        <span>Offline</span>
+      }
+    </div>
+
+    <!-- Active count -->
+    <span class="toolbar__count" aria-label="{{ activeCount() }} active orders">
+      {{ activeCount() }} active
+    </span>
+
+    <!-- Refresh button -->
+    <button
+      type="button"
+      class="toolbar__refresh"
+      [class.toolbar__refresh--loading]="isLoading()"
+      [disabled]="isLoading()"
+      aria-label="Refresh orders"
+      (click)="onRefresh()"
+    >
+      <lucide-icon [img]="RefreshIcon" size="15" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- ── Row 2: Filters + Sort ──────────────────────────────────────── -->
+  <div class="toolbar__row toolbar__row--filters">
+
+    <!-- Channel filter pills -->
+    <div class="toolbar__filter-group" role="group" aria-label="Filter by channel">
+      @for (opt of channelOptions; track opt.value) {
+        <button
+          type="button"
+          class="toolbar__pill"
+          [class.toolbar__pill--active]="filters().channel === opt.value"
+          [attr.aria-pressed]="filters().channel === opt.value"
+          (click)="setChannel(opt.value)"
+        >
+          {{ opt.label }}
+        </button>
+      }
+    </div>
+
+    <div class="toolbar__divider" aria-hidden="true"></div>
+
+    <!-- Priority filter pills -->
+    <div class="toolbar__filter-group" role="group" aria-label="Filter by priority">
+      @for (opt of priorityOptions; track opt.value) {
+        <button
+          type="button"
+          class="toolbar__pill"
+          [class.toolbar__pill--active]="filters().priority === opt.value"
+          [attr.aria-pressed]="filters().priority === opt.value"
+          (click)="setPriority(opt.value)"
+        >
+          {{ opt.label }}
+        </button>
+      }
+    </div>
+
+    <div class="toolbar__spacer"></div>
+
+    <!-- Cashier filter dropdown -->
+    @if (cashierList().length > 0) {
+      <div class="tb-dropdown" [class.tb-dropdown--open]="isCashierOpen()">
+        <button
+          type="button"
+          class="tb-dropdown__trigger"
+          [attr.aria-expanded]="isCashierOpen()"
+          aria-haspopup="listbox"
+          aria-label="Filter by staff: {{ currentCashierLabel() }}"
+          (click)="toggleCashier($event)"
+        >
+          <lucide-icon [img]="FilterIcon" size="13" aria-hidden="true" />
+          <span>{{ currentCashierLabel() }}</span>
+          <lucide-icon [img]="ChevronIcon" size="13" class="tb-dropdown__chevron" aria-hidden="true" />
+        </button>
+
+        @if (isCashierOpen()) {
+          <ul class="tb-dropdown__panel" role="listbox" aria-label="Select staff member">
+            @for (opt of cashierOptions(); track opt.value) {
+              <li
+                class="tb-dropdown__option"
+                [class.tb-dropdown__option--active]="filters().cashier === opt.value"
+                role="option"
+                [attr.aria-selected]="filters().cashier === opt.value"
+                tabindex="0"
+                (click)="setCashier(opt.value)"
+                (keydown.enter)="setCashier(opt.value)"
+                (keydown.space)="setCashier(opt.value)"
+              >
+                {{ opt.label }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    <!-- Sort dropdown -->
+    <div class="tb-dropdown" [class.tb-dropdown--open]="isSortOpen()">
+      <button
+        type="button"
+        class="tb-dropdown__trigger"
+        [attr.aria-expanded]="isSortOpen()"
+        aria-haspopup="listbox"
+        aria-label="Sort by: {{ currentSortLabel() }}"
+        (click)="toggleSort($event)"
+      >
+        <span>{{ currentSortLabel() }}</span>
+        <lucide-icon [img]="ChevronIcon" size="13" class="tb-dropdown__chevron" aria-hidden="true" />
+      </button>
+
+      @if (isSortOpen()) {
+        <ul class="tb-dropdown__panel" role="listbox" aria-label="Sort orders">
+          @for (opt of sortOptions; track opt.value) {
+            <li
+              class="tb-dropdown__option"
+              [class.tb-dropdown__option--active]="sort() === opt.value"
+              role="option"
+              [attr.aria-selected]="sort() === opt.value"
+              tabindex="0"
+              (click)="setSort(opt.value)"
+              (keydown.enter)="setSort(opt.value)"
+              (keydown.space)="setSort(opt.value)"
+            >
+              {{ opt.label }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <!-- Reset filters -->
+    @if (hasActiveFilters()) {
+      <button
+        type="button"
+        class="toolbar__reset"
+        aria-label="Clear all filters"
+        (click)="onResetFilters()"
+      >
+        <lucide-icon [img]="ResetIcon" size="14" aria-hidden="true" />
+        <span>Clear</span>
+      </button>
+    }
+  </div>
+</div>

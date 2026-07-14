@@ -1,0 +1,44 @@
+<article
+  class="notif-card"
+  [class.notif-card--unread]="!notification().read"
+  [attr.data-type]="notification().type"
+  [attr.aria-label]="notification().title"
+>
+  <span class="notif-card__accent" aria-hidden="true"></span>
+
+  <div class="notif-card__icon" aria-hidden="true">
+    <lucide-icon [img]="iconFor(notification())" [size]="18" />
+  </div>
+
+  <div class="notif-card__main">
+    <header class="notif-card__header">
+      <div class="notif-card__heading">
+        <h3 class="notif-card__title">{{ notification().title }}</h3>
+        @if (!notification().read) {
+          <span class="notif-card__unread" aria-label="Unread"></span>
+        }
+      </div>
+      <time class="notif-card__time" [attr.datetime]="notification().createdAt">
+        {{ formatTime(notification().createdAt) }}
+      </time>
+    </header>
+
+    <p class="notif-card__body">{{ notification().body }}</p>
+
+    <footer class="notif-card__actions">
+      @if (notification().actionLabel && notification().actionRoute) {
+        <a class="notif-card__cta" [routerLink]="notification().actionRoute">
+          {{ notification().actionLabel }}
+        </a>
+      }
+      <button
+        type="button"
+        class="notif-card__dismiss"
+        (click)="dismiss.emit(notification().id)"
+        [attr.aria-label]="'Dismiss ' + notification().title"
+      >
+        Dismiss
+      </button>
+    </footer>
+  </div>
+</article>

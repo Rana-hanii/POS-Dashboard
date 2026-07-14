@@ -1,0 +1,161 @@
+.rec-card {
+  border: 1.5px solid var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+  padding: var(--spacing-md);
+  gap: var(--spacing-xs);
+  transition: opacity 200ms ease;
+}
+
+/* Severity left-border accent */
+.rec-card--sev-critical { border-left: 3px solid var(--color-error); }
+.rec-card--sev-warning  { border-left: 3px solid var(--color-warning); }
+.rec-card--sev-success  { border-left: 3px solid var(--color-success); }
+.rec-card--sev-info     { border-left: 3px solid var(--color-primary); }
+
+.rec-card--resolved,
+.rec-card--dismissed { opacity: 0.45; pointer-events: none; }
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.rec-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.rec-card__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+
+.rec-card__confidence {
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Content ─────────────────────────────────────────────────────── */
+.rec-card__title {
+  font-size: var(--text-label-md);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin: 0;
+  line-height: 1.4;
+
+  &.rec-card__title--resolved {
+    text-decoration: line-through;
+    color: var(--color-on-surface-variant);
+  }
+}
+
+.rec-card__description {
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rec-card__action {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: var(--text-label-sm);
+  color: var(--color-primary);
+  font-weight: 500;
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 4px var(--spacing-xs);
+
+  lucide-icon { flex-shrink: 0; margin-top: 1px; }
+  span { line-height: 1.4; }
+}
+
+/* ── Confidence bar ──────────────────────────────────────────────── */
+.rec-card__confidence-track {
+  height: 3px;
+  background: var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.rec-card__confidence-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rec-card--sev-critical .rec-card__confidence-fill { background: var(--color-error); }
+.rec-card--sev-warning  .rec-card__confidence-fill { background: var(--color-warning); }
+.rec-card--sev-success  .rec-card__confidence-fill { background: var(--color-success); }
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.rec-card__footer {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding-top: var(--spacing-xs);
+  border-top: 1px solid var(--color-outline-variant);
+  margin-top: var(--spacing-xs);
+}
+
+.rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-label-sm);
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 120ms ease, color 120ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+}
+
+.rec-btn--ghost {
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  border-color: var(--color-outline-variant);
+
+  &:hover { background: var(--color-surface-container); }
+}
+
+.rec-btn--resolve {
+  background: transparent;
+  color: var(--color-success);
+  border-color: currentColor;
+
+  &:hover { background: color-mix(in srgb, var(--color-success) 10%, transparent); }
+}
+
+.rec-btn--dismiss {
+  background: transparent;
+  color: var(--color-on-surface-variant);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-error) 8%, transparent);
+    color: var(--color-error);
+  }
+}
+
+.rec-card__resolved-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  color: var(--color-success);
+  padding-top: var(--spacing-xs);
+}

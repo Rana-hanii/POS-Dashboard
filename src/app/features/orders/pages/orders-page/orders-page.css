@@ -1,0 +1,171 @@
+/* ── Accessibility ───────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Page layout ─────────────────────────────────────────────────── */
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.orders-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.orders-page__title-group { display: flex; flex-direction: column; gap: 2px; }
+
+.orders-page__title {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-md);
+  font-weight: 700;
+  color: var(--color-on-surface);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.orders-page__subtitle {
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────────── */
+.orders-page__toolbar {
+  flex-shrink: 0;
+}
+
+/* ── Error state ─────────────────────────────────────────────────── */
+.orders-page__error {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-error-container);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  font-size: var(--text-body-sm);
+  flex-shrink: 0;
+
+  p { margin: 0; }
+}
+
+.orders-page__retry {
+  display: inline-flex;
+  padding: 4px var(--spacing-sm);
+  border: 1.5px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-error);
+  font-size: var(--text-label-sm, 11px);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover { background: var(--color-error); color: var(--color-on-error, white); }
+}
+
+/* ── Kanban board ─────────────────────────────────────────────────── */
+.orders-page__board {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-outline-variant) transparent;
+  /* columns align to top and grow to their natural content height */
+  align-items: flex-start;
+}
+
+/* ── Completed column placeholder ────────────────────────────────── */
+.orders-page__col-placeholder {
+  width: 280px;
+  min-width: 280px;
+  height: 80px;
+  background: var(--color-surface-container-low);
+  border: 1.5px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.orders-page__col-ph-header {
+  height: 48px;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-container-high) 25%,
+    var(--color-surface-container)      50%,
+    var(--color-surface-container-high) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ── Floating Action Button ──────────────────────────────────────── */
+.orders-fab {
+  position: fixed;
+  bottom: var(--spacing-xl);
+  right: var(--spacing-xl);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: transform 150ms cubic-bezier(0, 0, 0.2, 1),
+              box-shadow 150ms ease,
+              background 150ms ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.1);
+    background: color-mix(in srgb, var(--color-primary) 88%, black);
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--color-primary) 50%, transparent);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .orders-page__title { font-size: var(--text-headline-sm); }
+
+  .orders-fab {
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    width: 48px;
+    height: 48px;
+  }
+}

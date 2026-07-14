@@ -1,0 +1,25 @@
+/* ============================================================
+   SHIMMER — loading-skeleton "sweep" animation
+   Shared by skeleton placeholders across features (reports,
+   inventory, orders, notifications, kitchen). Apply via
+   `animation: shimmer 1.4s infinite;` on a gradient background.
+   ============================================================ */
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   PULSE-FADE — loading-skeleton "breathing opacity" animation
+   Distinct from `shimmer` (background-position sweep) above —
+   used where the skeleton block itself fades in/out instead of
+   sweeping a gradient. Previously duplicated under the same
+   `shimmer` name across kitchen components, which silently
+   overrode each other; renamed here to remove the conflict.
+   ============================================================ */
+
+@keyframes pulse-fade {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}

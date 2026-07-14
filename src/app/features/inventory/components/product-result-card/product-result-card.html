@@ -1,0 +1,61 @@
+<article
+  class="ui-card menu-card"
+  [class.menu-card--out-of-stock]="!product().inStock"
+  [attr.aria-label]="product().name + (product().inStock ? '' : ' — Out of stock')"
+  role="listitem"
+>
+  <!-- ── Product image ──────────────────────────────────────────────────── -->
+  <div class="menu-card__img-wrap">
+    <img
+      class="menu-card__img"
+      [ngSrc]="imageUrl()"
+      [alt]="product().name"
+      width="300"
+      height="180"
+      (error)="onImageError()"
+    />
+
+    <!-- Overlay for out-of-stock -->
+    @if (!product().inStock) {
+      <div class="menu-card__oos-overlay" aria-hidden="true"></div>
+    }
+
+    <!-- Stock badge -->
+    @if (product().inStock) {
+      <span class="menu-card__badge menu-card__badge--in">IN STOCK</span>
+    } @else {
+      <span class="menu-card__badge menu-card__badge--out">OUT OF STOCK</span>
+    }
+  </div>
+
+  <!-- ── Card body ──────────────────────────────────────────────────────── -->
+  <div class="menu-card__body">
+
+    <!-- Name + price row -->
+    <div class="menu-card__name-row">
+      <h3
+        class="menu-card__name"
+        [innerHTML]="product().name | highlight : query()"
+      ></h3>
+      <span class="menu-card__price">{{ priceDisplay() }}</span>
+    </div>
+
+    <!-- Description -->
+    <p class="menu-card__desc">{{ product().description }}</p>
+
+    <!-- Divider -->
+    <hr class="menu-card__divider" aria-hidden="true" />
+
+    <!-- Footer: SKU + Quick Edit -->
+    <div class="menu-card__footer">
+      <span
+        class="menu-card__sku"
+        [innerHTML]="'SKU: ' + product().sku | highlight : query()"
+      ></span>
+      <button class="menu-card__edit-btn" type="button" aria-label="Quick edit {{ product().name }}">
+        Quick Edit
+      </button>
+    </div>
+
+  </div>
+</article>

@@ -1,0 +1,48 @@
+<div class="settings-page">
+
+  <!-- Header -->
+  <header class="settings-page__header">
+    <div>
+      <h1 class="settings-page__title">Settings</h1>
+      <p class="settings-page__sub">Manage your preferences and system configuration</p>
+    </div>
+    <button class="reset-btn" (click)="resetDefaults()" aria-label="Reset all settings to defaults" type="button">
+      <lucide-icon [img]="ResetIcon" [size]="14" aria-hidden="true" />
+      Reset defaults
+    </button>
+  </header>
+
+  <div class="settings-layout">
+
+    <!-- Sidebar tabs -->
+    <nav class="settings-nav" role="tablist" aria-label="Settings sections">
+      @for (tab of TABS; track tab.value) {
+        <button
+          type="button"
+          class="settings-nav__item"
+          [class.settings-nav__item--active]="activeTab() === tab.value"
+          role="tab"
+          [attr.aria-selected]="activeTab() === tab.value"
+          (click)="setTab(tab.value)"
+        >{{ tab.label }}</button>
+      }
+    </nav>
+
+    <!-- Content panel -->
+    <div class="settings-content" role="tabpanel">
+      @if (activeTab() === 'appearance') {
+        <app-appearance-settings />
+      }
+      @if (activeTab() === 'notifications') {
+        <app-notification-settings />
+      }
+      @if (activeTab() === 'system') {
+        <app-system-settings />
+      }
+      @if (activeTab() === 'sync') {
+        <app-sync-settings />
+      }
+    </div>
+
+  </div>
+</div>

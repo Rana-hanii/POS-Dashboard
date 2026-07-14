@@ -1,0 +1,98 @@
+<div class="filters">
+
+  <!-- ── Active filter chips ──────────────────────────────────────────────── -->
+  <div class="filters__bar" role="group" aria-label="Active filters">
+
+    <!-- Toggle panel button -->
+    <button
+      class="filters__toggle"
+      type="button"
+      [class.filters__toggle--active]="facade.hasActiveFilters()"
+      (click)="panelOpen.update(v => !v)"
+      [attr.aria-expanded]="panelOpen()"
+      aria-controls="filter-panel"
+    >
+      <lucide-icon [img]="FilterIcon" [size]="15" aria-hidden="true" />
+      Filters
+      @if (activeChips().length > 0) {
+        <span class="filters__badge">{{ activeChips().length }}</span>
+      }
+    </button>
+
+    <!-- Active chips row -->
+    @for (chip of activeChips(); track chip) {
+      <span class="filters__chip">
+        {{ chip }}
+        <button
+          class="filters__chip-remove"
+          type="button"
+          [attr.aria-label]="'Remove filter: ' + chip"
+          (click)="removeChip(chip)"
+        >
+          <lucide-icon [img]="RemoveIcon" [size]="11" aria-hidden="true" />
+        </button>
+      </span>
+    }
+
+    <!-- Reset all -->
+    @if (facade.hasActiveFilters()) {
+      <button
+        class="filters__reset"
+        type="button"
+        aria-label="Reset all filters"
+        (click)="reset()"
+      >
+        Reset all
+      </button>
+    }
+  </div>
+
+  <!-- ── Expanded filter panel ────────────────────────────────────────────── -->
+  @if (panelOpen()) {
+    <div
+      id="filter-panel"
+      class="filters__panel"
+      role="region"
+      aria-label="Filter options"
+    >
+
+      <!-- In Stock toggle -->
+      <label class="filters__stock-toggle">
+        <span class="filters__stock-label">In Stock only</span>
+        <button
+          class="filters__toggle-switch"
+          type="button"
+          role="switch"
+          [attr.aria-checked]="facade.filters().inStockOnly"
+          [class.filters__toggle-switch--on]="facade.filters().inStockOnly"
+          (click)="toggleInStock()"
+        >
+          <span class="filters__toggle-thumb"></span>
+        </button>
+      </label>
+
+      <!-- Categories multi-select -->
+      @if (facade.categories().length > 0) {
+        <fieldset class="filters__categories">
+          <legend class="filters__categories-legend">Categories</legend>
+          <div class="filters__cat-grid">
+            @for (cat of facade.categories(); track trackCategory($index, cat)) {
+              <label class="filters__cat-item">
+                <input
+                  class="filters__cat-checkbox"
+                  type="checkbox"
+                  [checked]="selectedCategories().has(cat.name)"
+                  [attr.aria-label]="cat.name + ' (' + cat.count + ' products)'"
+                  (change)="toggleCategory(cat.name)"
+                />
+                <span class="filters__cat-label">{{ cat.name }}</span>
+                <span class="filters__cat-count">{{ cat.count }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
+
+    </div>
+  }
+</div>

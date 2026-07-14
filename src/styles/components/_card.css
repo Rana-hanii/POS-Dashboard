@@ -1,0 +1,17 @@
+/* ============================================================
+   CARD BASE — shared visual foundation for card-style
+   components (kpi-card, order-card, kitchen order/station
+   cards, product-result-card, ai-recommendation-card,
+   ops-rich-card). Apply alongside the component's own modifier
+   class; each component may still override radius/background/
+   border/transition where its design intentionally differs.
+   ============================================================ */
+
+.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+}

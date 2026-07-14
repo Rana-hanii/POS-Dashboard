@@ -1,0 +1,118 @@
+<!-- Live announcement region for screen readers -->
+<div
+  class="sr-only"
+  aria-live="polite"
+  aria-atomic="true"
+  role="status"
+>{{ facade.lastAnnouncement() }}</div>
+
+<!-- ── Page ──────────────────────────────────────────────────────────────── -->
+<div class="orders-page">
+
+  <!-- ── Kitchen status banner (shown when kitchen is busy/critical) ──── -->
+  <app-kitchen-status-banner />
+
+  <!-- ── Page Header ─────────────────────────────────────────────────── -->
+  <header class="orders-page__header">
+    <div class="orders-page__title-group">
+      <h1 class="orders-page__title">Live Orders</h1>
+      <p class="orders-page__subtitle">Real-time floor management</p>
+    </div>
+  </header>
+
+  <!-- ── Toolbar ─────────────────────────────────────────────────────── -->
+  <div class="orders-page__toolbar">
+    <app-orders-toolbar
+      [filters]="facade.filters()"
+      [sort]="facade.sort()"
+      [cashierList]="facade.cashierList()"
+      [activeCount]="facade.activeCount()"
+      [isConnected]="facade.isConnected()"
+      [isLoading]="facade.isLoading()"
+      [hasActiveFilters]="facade.hasActiveFilters()"
+      (searchChange)="onSearchChange($event)"
+      (filterChange)="onFilterChange($event)"
+      (sortChange)="onSortChange($event)"
+      (resetFilters)="onResetFilters()"
+      (refresh)="onRefresh()"
+    />
+  </div>
+
+  <!-- ── Error state ─────────────────────────────────────────────────── -->
+  @if (facade.hasError()) {
+    <div class="orders-page__error" role="alert">
+      <p>Failed to load orders. Check your connection and try again.</p>
+      <button type="button" class="orders-page__retry" (click)="onRefresh()">
+        Retry
+      </button>
+    </div>
+  }
+
+  <!-- ── Kanban Board ─────────────────────────────────────────────────── -->
+  <div class="orders-page__board" role="main" aria-label="Orders Kanban board">
+    @for (column of facade.kanbanColumns(); track column.status) {
+      @if (column.status !== 'completed') {
+        <app-order-column
+          [column]="column"
+          [updatingIds]="facade.updatingOrderIds()"
+          [selectedId]="facade.selectedOrder()?.id ?? null"
+          [isLoading]="facade.isLoading()"
+          (viewDetails)="onViewDetails($event)"
+          (advanceStatus)="onAdvanceStatus($event)"
+          (cancel)="onCancelOrder($event)"
+        />
+      }
+    }
+
+    <!-- Completed column: deferred since it's often off-screen -->
+    @defer (on viewport) {
+      @for (column of facade.kanbanColumns(); track column.status) {
+        @if (column.status === 'completed') {
+          <app-order-column
+            [column]="column"
+            [updatingIds]="facade.updatingOrderIds()"
+            [selectedId]="facade.selectedOrder()?.id ?? null"
+            [isLoading]="facade.isLoading()"
+            (viewDetails)="onViewDetails($event)"
+            (advanceStatus)="onAdvanceStatus($event)"
+            (cancel)="onCancelOrder($event)"
+          />
+        }
+      }
+    } @placeholder {
+      <div class="orders-page__col-placeholder" aria-hidden="true">
+        <div class="orders-page__col-ph-header"></div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- ── Floating Action Button ───────────────────────────────────────────── -->
+<button
+  class="orders-fab"
+  type="button"
+  aria-label="Add new order"
+  [disabled]="facade.isLoading()"
+  (click)="onAddOrder()"
+>
+  <lucide-icon [img]="PlusIcon" size="22" aria-hidden="true" />
+</button>
+
+<!-- ── Add Order Modal ──────────────────────────────────────────────────── -->
+@if (facade.isAddOrderModalOpen()) {
+  <app-add-order-modal
+    (confirm)="onModalConfirm($event)"
+    (cancel)="onModalCancel()"
+  />
+}
+
+<!-- ── Order Detail Drawer ──────────────────────────────────────────────── -->
+@if (facade.selectedOrder(); as order) {
+  <app-order-drawer
+    [order]="order"
+    [isUpdating]="facade.updatingOrderIds().has(order.id)"
+    (close)="onDrawerClose()"
+    (advanceStatus)="onDrawerAdvance($event)"
+    (cancelOrder)="onDrawerCancel($event)"
+  />
+}

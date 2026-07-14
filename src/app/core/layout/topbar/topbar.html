@@ -1,0 +1,71 @@
+<header class="topbar" role="banner">
+  <!-- Search -->
+  <div class="topbar__search">
+    <lucide-icon
+      [img]="icons.Search"
+      [size]="16"
+      class="topbar__search-icon"
+      aria-hidden="true"
+    />
+    <input
+      type="search"
+      class="topbar__search-input"
+      [placeholder]="searchPlaceholder()"
+      aria-label="Search"
+      (change)="onSearch($event)"
+    />
+  </div>
+
+  <!-- Actions -->
+  <div class="topbar__actions">
+    <!-- Connectivity indicator -->
+    <div
+      class="topbar__connectivity"
+      [class.topbar__connectivity--offline]="!isOnline()"
+      [attr.aria-label]="isOnline() ? 'Connected' : 'Offline — ' + queueCount() + ' requests queued'"
+      role="status"
+    >
+      @if (isOnline()) {
+        <lucide-icon [img]="icons.Cloud"    [size]="18" aria-hidden="true" />
+      } @else {
+        <lucide-icon [img]="icons.CloudOff" [size]="18" aria-hidden="true" />
+        @if (queueCount() > 0) {
+          <span class="topbar__queue-count">{{ queueCount() }}</span>
+        }
+      }
+    </div>
+
+    <!-- Notifications bell -->
+    <a
+      routerLink="/notifications"
+      class="topbar__icon-btn"
+      [attr.aria-label]="unreadCount() + ' unread notifications'"
+    >
+      <lucide-icon [img]="icons.Bell" [size]="18" aria-hidden="true" />
+      @if (unreadCount() > 0) {
+        <span class="topbar__notification-badge" aria-hidden="true">{{ unreadCount() > 9 ? '9+' : unreadCount() }}</span>
+      }
+    </a>
+
+    <!-- User avatar -->
+    <a routerLink="/settings" class="topbar__user" aria-label="Your profile and settings">
+      @if (user().avatarUrl) {
+        <img
+          [ngSrc]="user().avatarUrl!"
+          [alt]="user().name"
+          class="topbar__avatar-img"
+          width="36"
+          height="36"
+        />
+      } @else {
+        <div class="topbar__avatar-initials" aria-hidden="true">
+          {{ getInitials(user().name) }}
+        </div>
+      }
+      <div class="topbar__user-info">
+        <span class="topbar__user-name">{{ user().name }}</span>
+        <span class="topbar__user-role">{{ user().role }}</span>
+      </div>
+    </a>
+  </div>
+</header>

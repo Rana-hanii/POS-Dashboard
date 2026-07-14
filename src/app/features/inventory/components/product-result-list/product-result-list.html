@@ -1,0 +1,48 @@
+<!-- ── Result count ──────────────────────────────────────────────────────── -->
+@if (totalCount() > 0) {
+  <div class="grid-header" aria-live="polite" aria-atomic="true">
+    <span class="grid-header__count">
+      {{ products().length }} of {{ totalCount() }} items
+    </span>
+    @if (isSearching() && products().length > 0) {
+      <span class="grid-header__refreshing">Updating…</span>
+    }
+  </div>
+}
+
+<!-- ── Virtualized 4-column product grid ─────────────────────────────────── -->
+<cdk-virtual-scroll-viewport
+  [itemSize]="rowHeight"
+  class="product-grid-viewport"
+  role="list"
+  aria-label="Menu inventory"
+>
+  <div
+    *cdkVirtualFor="let row of productRows(); trackBy: trackRow"
+    class="product-grid"
+    role="presentation"
+  >
+    @for (product of row; track trackProduct($index, product)) {
+      <app-product-result-card [product]="product" />
+    }
+  </div>
+</cdk-virtual-scroll-viewport>
+
+<!-- ── Load more button ─────────────────────────────────────────────────── -->
+@if (hasMore()) {
+  <div class="grid-load-more">
+    <button
+      class="load-more-btn"
+      type="button"
+      (click)="loadMore()"
+      [disabled]="isSearching()"
+    >
+      @if (isSearching()) {
+        <span class="load-more-btn__spinner" aria-hidden="true"></span>
+        Loading…
+      } @else {
+        Load more items
+      }
+    </button>
+  </div>
+}

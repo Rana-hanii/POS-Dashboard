@@ -1,0 +1,65 @@
+<section class="settings-section">
+  <h2 class="settings-section__title">Notifications</h2>
+  <p class="settings-section__desc">Control how and when you receive notifications.</p>
+
+  <!-- Master toggle -->
+  <div class="toggle-row toggle-row--master">
+    <div class="toggle-row__info">
+      <span class="toggle-row__label">Enable notifications</span>
+      <span class="toggle-row__desc">Receive real-time alerts in the dashboard</span>
+    </div>
+    <button
+      class="toggle"
+      [class.toggle--on]="facade.settings().notifications.enabled"
+      (click)="toggle('enabled')"
+      [attr.aria-checked]="facade.settings().notifications.enabled"
+      role="switch"
+      aria-label="Enable notifications"
+    >
+      <span class="toggle__thumb"></span>
+    </button>
+  </div>
+
+  @if (facade.settings().notifications.enabled) {
+    <div class="toggle-group">
+      <!-- Sound -->
+      <div class="toggle-row">
+        <div class="toggle-row__info">
+          <span class="toggle-row__label">Sound alerts</span>
+          <span class="toggle-row__desc">Play a sound for new notifications</span>
+        </div>
+        <button
+          class="toggle"
+          [class.toggle--on]="facade.settings().notifications.soundEnabled"
+          (click)="toggle('soundEnabled')"
+          [attr.aria-checked]="facade.settings().notifications.soundEnabled"
+          role="switch"
+          aria-label="Sound alerts"
+        >
+          <span class="toggle__thumb"></span>
+        </button>
+      </div>
+
+      <!-- Per-type toggles -->
+      <div class="toggle-section-label">Show notification types</div>
+      @for (row of TYPE_ROWS; track row.key) {
+        <div class="toggle-row">
+          <div class="toggle-row__info">
+            <span class="toggle-row__label">{{ row.label }}</span>
+            <span class="toggle-row__desc">{{ row.desc }}</span>
+          </div>
+          <button
+            class="toggle"
+            [class.toggle--on]="facade.settings().notifications[row.key]"
+            (click)="toggle(row.key)"
+            [attr.aria-checked]="facade.settings().notifications[row.key]"
+            role="switch"
+            [attr.aria-label]="'Show ' + row.label + ' notifications'"
+          >
+            <span class="toggle__thumb"></span>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</section>

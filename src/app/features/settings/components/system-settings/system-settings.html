@@ -1,0 +1,50 @@
+<section class="settings-section">
+  <h2 class="settings-section__title">System</h2>
+  <p class="settings-section__desc">Configure system-level behavior and preferences.</p>
+
+  <div class="settings-card">
+
+    <!-- Polling interval -->
+    <div class="settings-row">
+      <div class="settings-row__info">
+        <label class="settings-row__label" for="polling-interval">Data refresh interval</label>
+        <span class="settings-row__desc">How often the dashboard checks for new data</span>
+      </div>
+      <select
+        id="polling-interval"
+        class="settings-select"
+        [value]="facade.settings().pollingIntervalSeconds"
+        (change)="onPollingChange($event)"
+        aria-label="Polling interval"
+      >
+        @for (opt of POLLING_OPTIONS; track opt) {
+          <option [value]="opt" [selected]="facade.settings().pollingIntervalSeconds === opt">
+            {{ opt >= 60 ? (opt / 60) + ' min' : opt + ' sec' }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <!-- Language -->
+    <div class="settings-row">
+      <div class="settings-row__info">
+        <label class="settings-row__label" for="language-select">Language</label>
+        <span class="settings-row__desc">Interface language (UI strings)</span>
+      </div>
+      <select
+        id="language-select"
+        class="settings-select"
+        [value]="facade.settings().language"
+        (change)="onLanguageChange($event)"
+        aria-label="Language"
+      >
+        @for (lang of LANGUAGES; track lang.value) {
+          <option [value]="lang.value" [selected]="facade.settings().language === lang.value">
+            {{ lang.label }}
+          </option>
+        }
+      </select>
+    </div>
+
+  </div>
+</section>

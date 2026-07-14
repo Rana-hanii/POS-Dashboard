@@ -1,0 +1,75 @@
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 24px;
+  gap: 12px;
+  min-height: 300px;
+}
+
+/* ── Icon circle ──────────────────────────────────────────────────────────── */
+.empty__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.empty--initial   .empty__icon { background: color-mix(in srgb, var(--color-primary) 10%, transparent); color: var(--color-primary); }
+.empty--no-results .empty__icon { background: color-mix(in srgb, var(--color-warning) 12%, transparent); color: var(--color-warning); }
+.empty--error     .empty__icon { background: color-mix(in srgb, var(--color-error) 10%, transparent); color: var(--color-error); }
+
+/* ── Text ─────────────────────────────────────────────────────────────────── */
+.empty__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.empty__body {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-on-surface-variant);
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+/* ── Action button ────────────────────────────────────────────────────────── */
+.empty__action {
+  margin-top: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.empty__action:hover { opacity: 0.88; }
+
+/* ── Hints ────────────────────────────────────────────────────────────────── */
+.empty__hints {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.empty__hint {
+  font-size: 13px;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  padding: 4px 10px;
+  border-radius: 99px;
+}

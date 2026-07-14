@@ -1,0 +1,10 @@
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+}
+@media (min-width: 640px) {
+  .station-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

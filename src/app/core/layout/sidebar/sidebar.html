@@ -1,0 +1,54 @@
+<aside
+  class="sidebar "
+  aria-label="Main navigation"
+  role="navigation"
+>
+  <!-- Brand -->
+  <div class="sidebar__brand">
+  <img ngSrc="assets/images/logo.png" width="112" height="40" priority alt="POS" class="sidebar__brand-logo w-28 object-contain me-auto">
+  </div>
+
+  <!-- Primary Navigation -->
+  <nav class="sidebar__nav">
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__link--active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="sidebar__link"
+        [attr.aria-label]="item.label"
+      >
+        <lucide-icon
+          [img]="item.icon"
+          [size]="18"
+          aria-hidden="true"
+          class="sidebar__link-icon"
+        />
+        <span class="sidebar__link-label">{{ item.label }}</span>
+
+        @if (item.badge && item.badge > 0) {
+          <span class="sidebar__badge" aria-label="{{ item.badge }} pending">
+            {{ item.badge }}
+          </span>
+        }
+      </a>
+    }
+  </nav>
+
+  <!-- AI Assistant CTA -->
+  <div class="sidebar__footer">
+    <button
+      type="button"
+      class="sidebar__ai-btn"
+      routerLink="/ai-assistant"
+      aria-label="Open AI Assistant"
+    >
+      <lucide-icon
+        [img]="icons.Sparkles"
+        [size]="16"
+        aria-hidden="true"
+      />
+      <span>AI Assistant</span>
+    </button>
+  </div>
+</aside>

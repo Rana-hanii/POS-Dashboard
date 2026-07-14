@@ -1,0 +1,19 @@
+<div class="chart-card">
+  <div class="chart-card__header">
+    <h3 class="chart-card__title">Order Breakdown</h3>
+  </div>
+
+  @if (facade.isLoading()) {
+    <div class="chart-skeleton" aria-busy="true" aria-label="Loading chart"></div>
+  } @else {
+    <apx-chart
+      [series]="series()"
+      [chart]="chartConfig()"
+      [labels]="labels"
+      [colors]="colors()"
+      [dataLabels]="dataLabels"
+      [legend]="legendConfig()"
+      [tooltip]="tooltipConfig"
+    />
+  }
+</div>

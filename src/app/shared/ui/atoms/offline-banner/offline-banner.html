@@ -1,0 +1,96 @@
+@if (facade.showBanner() && !isDismissed()) {
+
+  <!-- ── Offline variant ───────────────────────────────────────────────────── -->
+  @if (facade.isOffline()) {
+    <div
+      class="banner banner--offline"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <lucide-icon class="banner__icon" [img]="OfflineIcon" [size]="16" aria-hidden="true" />
+
+      <span class="banner__message">
+        You're offline.
+        @if (facade.queueCount() > 0) {
+          <strong>{{ facade.queueCount() }}</strong>
+          {{ facade.queueCount() === 1 ? 'change' : 'changes' }} queued.
+        } @else {
+          Changes will be queued automatically.
+        }
+      </span>
+
+      <button
+        class="banner__action"
+        type="button"
+        (click)="dismiss()"
+        aria-label="Dismiss offline notice"
+      >
+        <lucide-icon [img]="CloseIcon" [size]="14" aria-hidden="true" />
+      </button>
+    </div>
+
+  <!-- ── Syncing variant ──────────────────────────────────────────────────── -->
+  } @else if (facade.isSyncing()) {
+    <div
+      class="banner banner--syncing"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <lucide-icon class="banner__icon banner__icon--spin" [img]="SyncIcon" [size]="16" aria-hidden="true" />
+
+      <span class="banner__message">
+        Syncing <strong>{{ facade.queueCount() }}</strong>
+        {{ facade.queueCount() === 1 ? 'request' : 'requests' }}…
+      </span>
+    </div>
+
+  <!-- ── Error variant ────────────────────────────────────────────────────── -->
+  } @else if (facade.syncStatus() === 'error') {
+    <div
+      class="banner banner--error"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <lucide-icon class="banner__icon" [img]="WarnIcon" [size]="16" aria-hidden="true" />
+
+      <span class="banner__message">
+        <strong>{{ facade.failedCount() }}</strong>
+        {{ facade.failedCount() === 1 ? 'request' : 'requests' }} failed to sync.
+      </span>
+
+      <button
+        class="banner__action banner__action--text"
+        type="button"
+        (click)="retry()"
+        aria-label="Retry failed sync requests"
+      >
+        Retry
+      </button>
+
+      <button
+        class="banner__action"
+        type="button"
+        (click)="dismiss()"
+        aria-label="Dismiss sync error"
+      >
+        <lucide-icon [img]="CloseIcon" [size]="14" aria-hidden="true" />
+      </button>
+    </div>
+
+  <!-- ── Success variant ──────────────────────────────────────────────────── -->
+  } @else if (facade.syncStatus() === 'success') {
+    <div
+      class="banner banner--success"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <lucide-icon class="banner__icon" [img]="OkIcon" [size]="16" aria-hidden="true" />
+      <span class="banner__message">All changes synced successfully.</span>
+    </div>
+  }
+
+}

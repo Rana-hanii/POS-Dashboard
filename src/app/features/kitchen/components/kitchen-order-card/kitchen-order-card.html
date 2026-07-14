@@ -1,0 +1,92 @@
+<article
+  class="ui-card order-card"
+  [class.order-card--urgent]="isUrgent()"
+  [class.order-card--priority]="item().priority === 'priority'"
+  [class.order-card--vip]="item().priority === 'vip'"
+  [attr.aria-label]="'Order ' + item().orderNumber + ' — ' + item().tableNumber"
+  role="region"
+>
+  <!-- ── Card header ───────────────────────────────────────────────── -->
+  <header class="order-card__header">
+    <div class="order-card__meta">
+      <span class="order-card__num">ORDER #{{ item().orderNumber }}</span>
+      <span
+        class="order-card__type-badge"
+        [class.order-card__type-badge--takeaway]="item().orderType === 'takeaway'"
+        [class.order-card__type-badge--delivery]="item().orderType === 'delivery'"
+      >{{ typeLabel() }}</span>
+    </div>
+    @if (item().priority === 'vip' || item().priority === 'priority') {
+      <span
+        class="order-card__priority-dot"
+        [style.background]="priorityColor()"
+        [attr.aria-label]="item().priority + ' order'"
+      ></span>
+    }
+  </header>
+
+  <!-- ── Table + timer ─────────────────────────────────────────────── -->
+  <div class="order-card__title-row">
+    <h2 class="order-card__table">{{ item().tableNumber }}</h2>
+    <div
+      class="order-card__timer"
+      [class.order-card__timer--warning]="item().hasDelay || isOverTime()"
+      aria-live="off"
+    >
+      <lucide-icon
+        [img]="item().hasDelay ? AlertIcon : ClockIcon"
+        [size]="14"
+        aria-hidden="true"
+      />
+      <span>{{ elapsedDisplay() }}</span>
+    </div>
+  </div>
+
+  @if (item().hasDelay && item().delayMinutes > 0) {
+    <p class="order-card__delay-note">
+      <lucide-icon [img]="AlertIcon" [size]="12" aria-hidden="true" />
+      Delayed +{{ item().delayMinutes }}m
+    </p>
+  }
+
+  <!-- ── Item checklist ────────────────────────────────────────────── -->
+  <ul class="order-card__items" role="list">
+    @for (ticketItem of item().items; track ticketItem.id) {
+      <li class="order-card__item" role="listitem">
+        <!-- Checkbox button — fully keyboard & screen-reader accessible -->
+        <button
+          type="button"
+          class="order-card__check"
+          [class.order-card__check--done]="isItemDone(ticketItem.id)"
+          (click)="toggleItem(ticketItem.id)"
+          [attr.aria-checked]="isItemDone(ticketItem.id)"
+          [attr.aria-label]="'Mark ' + ticketItem.name + ' as ' + (isItemDone(ticketItem.id) ? 'incomplete' : 'done')"
+          role="checkbox"
+        ></button>
+
+        <div
+          class="order-card__item-body"
+          [class.order-card__item-body--done]="isItemDone(ticketItem.id)"
+        >
+          <span class="order-card__item-name">
+            {{ ticketItem.quantity > 1 ? ticketItem.name + ' ×' + ticketItem.quantity : ticketItem.name }}
+          </span>
+          @if (ticketItem.notes) {
+            <span class="order-card__item-notes">{{ ticketItem.notes }}</span>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+
+  <!-- ── Complete button ───────────────────────────────────────────── -->
+  <button
+    class="order-card__complete-btn"
+    [class.order-card__complete-btn--ready]="allChecked()"
+    (click)="complete()"
+    [attr.aria-label]="'Mark order ' + item().orderNumber + ' as complete'"
+    type="button"
+  >
+    COMPLETE
+  </button>
+</article>

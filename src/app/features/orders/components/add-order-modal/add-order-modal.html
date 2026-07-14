@@ -1,0 +1,309 @@
+<!-- ── Backdrop ─────────────────────────────────────────────────────────────── -->
+<div
+  class="modal-backdrop"
+  [@backdropFade]
+  (click)="onCancel()"
+  aria-hidden="true"
+></div>
+
+<!-- ── Modal Panel ──────────────────────────────────────────────────────────── -->
+<div
+  class="modal-panel"
+  [@modalScale]
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+  tabindex="-1"
+  cdkTrapFocus
+  cdkTrapFocusAutoCapture
+>
+
+  <!-- Header -->
+  <header class="modal-header">
+    <div class="modal-header__left">
+      <lucide-icon [img]="BagIcon" size="20" class="modal-header__icon" aria-hidden="true" />
+      <h2 id="modal-title" class="modal-header__title">New Order</h2>
+    </div>
+    <button
+      type="button"
+      class="modal-close-btn"
+      aria-label="Close modal"
+      (click)="onCancel()"
+    >
+      <lucide-icon [img]="XIcon" size="18" aria-hidden="true" />
+    </button>
+  </header>
+
+  <!-- Scrollable Body -->
+  <form
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    class="modal-body"
+    novalidate
+    autocomplete="off"
+  >
+
+    <!-- ── Section 1: Customer ──────────────────────────────────────────────── -->
+    <section class="form-section">
+      <h3 class="form-section__title">Customer</h3>
+
+      <div class="form-row form-row--2col">
+        <!-- Customer name -->
+        <div class="field">
+          <label class="field__label" for="customerName">
+            Name <span class="field__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="customerName"
+            type="text"
+            class="field__input"
+            formControlName="customerName"
+            placeholder="e.g. Sarah Johnson"
+            [class.field__input--error]="form.get('customerName')?.invalid && form.get('customerName')?.touched"
+          />
+          @if (form.get('customerName')?.invalid && form.get('customerName')?.touched) {
+            <span class="field__error" role="alert">Customer name is required.</span>
+          }
+        </div>
+
+        <!-- Phone -->
+        <div class="field">
+          <label class="field__label" for="phoneNumber">Phone</label>
+          <input
+            id="phoneNumber"
+            type="tel"
+            class="field__input"
+            formControlName="phoneNumber"
+            placeholder="e.g. +1 555 0101"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 2: Order Info ────────────────────────────────────────────── -->
+    <section class="form-section">
+      <h3 class="form-section__title">Order Info</h3>
+
+      <!-- Channel pills -->
+      <div class="field">
+        <span class="field__label">Channel</span>
+        <div class="pill-group" role="group" aria-label="Order channel">
+          @for (opt of channelOpts; track opt.value) {
+            <button
+              type="button"
+              class="pill"
+              [class.pill--active]="form.get('channel')?.value === opt.value"
+              (click)="selectChannel(opt.value)"
+              [attr.aria-pressed]="form.get('channel')?.value === opt.value"
+            >
+              <span aria-hidden="true">{{ opt.icon }}</span>
+              {{ opt.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Priority pills -->
+      <div class="field">
+        <span class="field__label">Priority</span>
+        <div class="pill-group" role="group" aria-label="Order priority">
+          @for (opt of priorityOpts; track opt.value) {
+            <button
+              type="button"
+              class="pill"
+              [class.pill--active]="form.get('priority')?.value === opt.value"
+              [class.pill--vip]="opt.value === 'vip' && form.get('priority')?.value === 'vip'"
+              [class.pill--priority]="opt.value === 'priority' && form.get('priority')?.value === 'priority'"
+              (click)="selectPriority(opt.value)"
+              [attr.aria-pressed]="form.get('priority')?.value === opt.value"
+            >
+              {{ opt.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Table number -->
+      <div class="field">
+        <label class="field__label" for="tableNumber">
+          {{ tableLabel() }}
+          <span class="field__required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="tableNumber"
+          type="text"
+          class="field__input"
+          formControlName="tableNumber"
+          [placeholder]="tablePlaceholder()"
+          [class.field__input--error]="form.get('tableNumber')?.invalid && form.get('tableNumber')?.touched"
+        />
+      </div>
+    </section>
+
+    <!-- ── Section 3: Items ─────────────────────────────────────────────────── -->
+    <section class="form-section" formArrayName="items">
+      <div class="form-section__header">
+        <h3 class="form-section__title">Items</h3>
+        <button
+          type="button"
+          class="add-item-btn"
+          (click)="addItem()"
+          aria-label="Add item"
+        >
+          <lucide-icon [img]="PlusIcon" size="14" aria-hidden="true" />
+          Add Item
+        </button>
+      </div>
+
+      @if (items.length === 0) {
+        <p class="items-empty">Add at least one item.</p>
+      }
+
+      @for (item of items.controls; track trackByIndex($index)) {
+        <div class="item-row" [formGroupName]="$index">
+
+          <!-- Hidden form control for validation -->
+          <input type="hidden" formControlName="name" />
+
+          <!-- Item name — custom styled dropdown -->
+          <div class="field item-row__name">
+            <label class="field__label">Item</label>
+            <div
+              class="item-dropdown"
+              [class.item-dropdown--open]="openDropdownIdx() === $index"
+              [class.item-dropdown--error]="itemGroup($index).get('name')?.invalid && itemGroup($index).get('name')?.touched"
+            >
+              <button
+                type="button"
+                class="item-dropdown__trigger"
+                [attr.aria-expanded]="openDropdownIdx() === $index"
+                aria-haspopup="listbox"
+                (click)="toggleItemDropdown($index, $event)"
+              >
+                <span class="item-dropdown__label" [class.item-dropdown__label--placeholder]="!getItemName($index)">
+                  {{ getItemName($index) || '— Select item —' }}
+                </span>
+                <lucide-icon [img]="ChevronIcon" size="14" class="item-dropdown__chevron" aria-hidden="true" />
+              </button>
+
+              @if (openDropdownIdx() === $index) {
+                <ul class="item-dropdown__panel" role="listbox" aria-label="Menu items">
+                  @for (preset of menuPresets; track preset.name) {
+                    <li
+                      class="item-dropdown__option"
+                      [class.item-dropdown__option--active]="getItemName($index) === preset.name"
+                      role="option"
+                      [attr.aria-selected]="getItemName($index) === preset.name"
+                      (click)="selectPreset($index, preset, $event)"
+                      (keydown.enter)="selectPreset($index, preset, $event)"
+                      (keydown.space)="selectPreset($index, preset, $event)"
+                      tabindex="0"
+                    >
+                      <span class="item-dropdown__option-name">{{ preset.name }}</span>
+                      <span class="item-dropdown__option-price">{{ formatCentsDisplay(preset.priceCents) }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </div>
+
+          <!-- Quantity stepper -->
+          <div class="field item-row__qty">
+            <label class="field__label" [for]="'item-qty-' + $index">Qty</label>
+            <div class="qty-stepper">
+              <button
+                type="button"
+                class="qty-btn"
+                aria-label="Decrease quantity"
+                (click)="decrementQty($index)"
+                [disabled]="itemGroup($index).get('quantity')?.value <= 1"
+              >
+                <lucide-icon [img]="MinusIcon" size="12" aria-hidden="true" />
+              </button>
+              <input
+                [id]="'item-qty-' + $index"
+                type="number"
+                class="field__input qty-input"
+                formControlName="quantity"
+                min="1"
+              />
+              <button
+                type="button"
+                class="qty-btn"
+                aria-label="Increase quantity"
+                (click)="incrementQty($index)"
+              >
+                <lucide-icon [img]="PlusIcon" size="12" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="field item-row__price">
+            <label class="field__label" [for]="'item-price-' + $index">Price (¢)</label>
+            <input
+              [id]="'item-price-' + $index"
+              type="number"
+              class="field__input"
+              formControlName="unitPriceCents"
+              min="0"
+              placeholder="2800"
+            />
+            <span class="field__hint">
+              {{ formatCentsDisplay(getItemPrice($index)) }}&nbsp;each
+            </span>
+          </div>
+
+          <!-- Remove -->
+          @if (items.length > 1) {
+            <button
+              type="button"
+              class="remove-item-btn"
+              [attr.aria-label]="'Remove item ' + ($index + 1)"
+              (click)="removeItem($index)"
+            >
+              <lucide-icon [img]="XIcon" size="14" aria-hidden="true" />
+            </button>
+          }
+
+        </div>
+      }
+
+      @if (items.errors?.['noItems'] && items.touched) {
+        <p class="field__error" role="alert">At least one item is required.</p>
+      }
+    </section>
+
+    <!-- ── Order Total ──────────────────────────────────────────────────────── -->
+    <div class="order-total">
+      <span class="order-total__label">Estimated Total</span>
+      <span class="order-total__value">{{ formattedTotal() }}</span>
+    </div>
+
+  </form>
+
+  <!-- ── Footer Actions ──────────────────────────────────────────────────────── -->
+  <footer class="modal-footer">
+    <button
+      type="button"
+      class="btn btn--ghost"
+      (click)="onCancel()"
+    >
+      Cancel
+    </button>
+    <button
+      type="submit"
+      class="btn btn--primary"
+      form="add-order-form"
+      (click)="onSubmit()"
+      [disabled]="form.invalid"
+    >
+      <lucide-icon [img]="BagIcon" size="16" aria-hidden="true" />
+      Place Order
+    </button>
+  </footer>
+
+</div>
+
+<!-- ── Styles ─────────────────────────────────────────────────────────────────── -->

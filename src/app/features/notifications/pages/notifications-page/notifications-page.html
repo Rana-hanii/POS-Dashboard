@@ -1,0 +1,126 @@
+<div class="notif-page">
+
+  <header class="notif-page__header">
+    <div class="notif-page__intro">
+      <h1 class="notif-page__title">Notification Center</h1>
+      <p class="notif-page__sub">
+        Stay updated with real-time operational alerts, stock levels, and system health.
+      </p>
+    </div>
+
+    <div class="notif-page__actions">
+      @if (facade.unreadCount() > 0) {
+        <button
+          type="button"
+          class="action-btn"
+          (click)="facade.markAllRead()"
+          aria-label="Mark all as read"
+        >
+          <lucide-icon [img]="ReadAllIcon" [size]="15" aria-hidden="true" />
+          Mark all as read
+        </button>
+      }
+      <a
+        class="action-btn action-btn--icon"
+        routerLink="/settings"
+        aria-label="Open notification settings"
+      >
+        <lucide-icon [img]="SettingsIcon" [size]="16" aria-hidden="true" />
+      </a>
+    </div>
+  </header>
+
+  @if (facade.hasError()) {
+    <div class="error-banner" role="alert">Failed to load notifications.</div>
+  }
+
+  <div class="notif-page__layout">
+
+    <div class="notif-page__feed" role="feed" aria-label="Notifications feed">
+      @if (facade.isLoading()) {
+        @for (_ of [1, 2, 3, 4]; track _) {
+          <div class="notif-skeleton"></div>
+        }
+      } @else if (facade.filteredNotifications().length === 0) {
+        <div class="notif-empty" role="status">
+          <lucide-icon [img]="BellOffIcon" [size]="40" aria-hidden="true" />
+          <p>No notifications for this filter</p>
+        </div>
+      } @else {
+        @if (facade.groups().today.length > 0) {
+          <section class="notif-group" aria-labelledby="notif-today-heading">
+            <div class="notif-group__header">
+              <h2 id="notif-today-heading" class="notif-group__title">Today</h2>
+              @if (facade.groups().todayUnread > 0) {
+                <span class="notif-group__badge">{{ facade.groups().todayUnread }} new</span>
+              }
+            </div>
+            <div class="notif-group__list">
+              @for (notif of facade.groups().today; track notif.id) {
+                <app-notification-item
+                  [notification]="notif"
+                  (dismiss)="facade.archive($event)"
+                />
+              }
+            </div>
+          </section>
+        }
+
+        @if (facade.groups().earlier.length > 0) {
+          <section class="notif-group" aria-labelledby="notif-earlier-heading">
+            <div class="notif-group__header">
+              <h2 id="notif-earlier-heading" class="notif-group__title">Earlier</h2>
+            </div>
+            <div class="notif-group__list">
+              @for (notif of facade.groups().earlier; track notif.id) {
+                <app-notification-item
+                  [notification]="notif"
+                  (dismiss)="facade.archive($event)"
+                />
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+
+    <aside class="notif-page__aside" aria-label="Notification tools">
+      <app-notification-filter />
+
+      <section class="prefs-card">
+        <h2 class="prefs-card__title">Delivery Preferences</h2>
+        <ul class="prefs-card__list">
+          @for (row of deliveryRows; track row.key) {
+            <li class="prefs-card__row">
+              <span class="prefs-card__label">{{ row.label }}</span>
+              <button
+                type="button"
+                class="toggle"
+                [class.toggle--on]="settingsFacade.settings().notifications[row.key]"
+                (click)="toggleDelivery(row.key)"
+                role="switch"
+                [attr.aria-checked]="settingsFacade.settings().notifications[row.key]"
+                [attr.aria-label]="row.label"
+              >
+                <span class="toggle__thumb"></span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="tip-card">
+        <div class="tip-card__icon" aria-hidden="true">
+          <lucide-icon [img]="TipIcon" [size]="16" />
+        </div>
+        <div>
+          <h2 class="tip-card__title">Pro Tip</h2>
+          <p class="tip-card__text">
+            Critical stock alerts can auto-notify suppliers when inventory drops below the reorder point.
+          </p>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+</div>

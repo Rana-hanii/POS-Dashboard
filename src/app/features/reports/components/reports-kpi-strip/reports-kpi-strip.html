@@ -1,0 +1,74 @@
+<div class="kpi-strip" role="region" aria-label="Key performance indicators">
+
+  <!-- Total Revenue -->
+  <div class="kpi-card">
+    <div class="kpi-card__header">
+      <span class="kpi-card__label">Total Revenue</span>
+      <span class="kpi-card__icon kpi-card__icon--revenue">
+        <lucide-icon [img]="RevenueIcon" [size]="16" aria-hidden="true" />
+      </span>
+    </div>
+    @if (facade.isLoading()) {
+      <div class="kpi-card__skeleton"></div>
+    } @else {
+      <div class="kpi-card__value">{{ totalRevenue() }}</div>
+      <div class="kpi-card__delta" [class.kpi-card__delta--positive]="growthPositive()" [class.kpi-card__delta--negative]="!growthPositive()">
+        <lucide-icon [img]="growthPositive() ? UpIcon : DownIcon" [size]="12" aria-hidden="true" />
+        {{ facade.metrics()?.revenueGrowthPercent ?? 0 }}% vs last period
+      </div>
+    }
+  </div>
+
+  <!-- Total Covers -->
+  <div class="kpi-card">
+    <div class="kpi-card__header">
+      <span class="kpi-card__label">Total Covers</span>
+      <span class="kpi-card__icon kpi-card__icon--covers">
+        <lucide-icon [img]="CoversIcon" [size]="16" aria-hidden="true" />
+      </span>
+    </div>
+    @if (facade.isLoading()) {
+      <div class="kpi-card__skeleton"></div>
+    } @else {
+      <div class="kpi-card__value">{{ facade.metrics()?.totalCovers ?? 0 }}</div>
+      <div class="kpi-card__sub">vs {{ facade.metrics()?.coverVsAvg ?? 0 }} avg</div>
+    }
+  </div>
+
+  <!-- Avg Check -->
+  <div class="kpi-card">
+    <div class="kpi-card__header">
+      <span class="kpi-card__label">Avg. Check</span>
+      <span class="kpi-card__icon kpi-card__icon--avg">
+        <lucide-icon [img]="AvgIcon" [size]="16" aria-hidden="true" />
+      </span>
+    </div>
+    @if (facade.isLoading()) {
+      <div class="kpi-card__skeleton"></div>
+    } @else {
+      <div class="kpi-card__value">{{ avgCheck() }}</div>
+      @if ((facade.metrics()?.avgCheckDeltaPercent ?? 0) !== 0) {
+        <div class="kpi-card__delta" [class.kpi-card__delta--positive]="(facade.metrics()?.avgCheckDeltaPercent ?? 0) >= 0" [class.kpi-card__delta--negative]="(facade.metrics()?.avgCheckDeltaPercent ?? 0) < 0">
+          {{ facade.metrics()?.avgCheckDeltaPercent ?? 0 }}% vs last period
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Active Orders -->
+  <div class="kpi-card">
+    <div class="kpi-card__header">
+      <span class="kpi-card__label">Active Orders</span>
+      <span class="kpi-card__icon kpi-card__icon--orders">
+        <lucide-icon [img]="OrdersIcon" [size]="16" aria-hidden="true" />
+      </span>
+    </div>
+    @if (facade.isLoading()) {
+      <div class="kpi-card__skeleton"></div>
+    } @else {
+      <div class="kpi-card__value">{{ facade.metrics()?.activeOrders ?? 0 }}</div>
+      <div class="kpi-card__sub">currently in progress</div>
+    }
+  </div>
+
+</div>

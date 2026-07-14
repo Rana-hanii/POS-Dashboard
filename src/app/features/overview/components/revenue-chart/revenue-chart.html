@@ -1,0 +1,52 @@
+<section class="chart-card" aria-label="Revenue Trends">
+  <!-- Header -->
+  <div class="chart-card__header">
+    <div class="chart-card__title-group">
+      <h2 class="chart-card__title">Revenue Trends</h2>
+      <p class="chart-card__subtitle">Hourly gross sales comparison</p>
+    </div>
+
+    <!-- Period toggle -->
+    <div class="chart-card__toggle" role="group" aria-label="Chart period">
+      <button
+        type="button"
+        class="chart-card__toggle-btn"
+        [class.chart-card__toggle-btn--active]="period() === 'hourly'"
+        (click)="selectPeriod('hourly')"
+        [attr.aria-pressed]="period() === 'hourly'"
+      >
+        Hourly
+      </button>
+      <button
+        type="button"
+        class="chart-card__toggle-btn"
+        [class.chart-card__toggle-btn--active]="period() === 'daily'"
+        (click)="selectPeriod('daily')"
+        [attr.aria-pressed]="period() === 'daily'"
+      >
+        Daily
+      </button>
+    </div>
+  </div>
+
+  <!-- Chart area
+       IMPORTANT: #chartEl is ALWAYS in the DOM so ViewChild is always resolvable.
+       The skeleton overlays on top while data loads, then fades out.
+  -->
+  <div class="chart-card__body">
+    <!-- Skeleton — visible while loading, hidden once data arrives -->
+    @if (loading()) {
+      <div class="chart-card__skeleton" aria-hidden="true">
+        <app-skeleton variant="rect" width="100%" height="220px" />
+      </div>
+    }
+
+    <!-- Chart host — always present so ngAfterViewInit can always find it -->
+    <div
+      #chartEl
+      class="chart-card__apex"
+      [class.chart-card__apex--hidden]="loading()"
+      aria-hidden="true"
+    ></div>
+  </div>
+</section>

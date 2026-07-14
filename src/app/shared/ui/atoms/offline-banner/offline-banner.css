@@ -1,0 +1,94 @@
+/* ── Base banner ──────────────────────────────────────────────────────────── */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+  animation: slide-down 0.2s ease;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Variant colours ──────────────────────────────────────────────────────── */
+.banner--offline {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-error) 30%, transparent);
+}
+
+.banner--syncing {
+  background: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-warning) 30%, transparent);
+}
+
+.banner--error {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-error) 30%, transparent);
+}
+
+.banner--success {
+  background: var(--color-success-container);
+  color: var(--color-on-success-container);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-success) 30%, transparent);
+}
+
+/* ── Icon ─────────────────────────────────────────────────────────────────── */
+.banner__icon {
+  flex-shrink: 0;
+}
+
+.banner__icon--spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Message ──────────────────────────────────────────────────────────────── */
+.banner__message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* ── Action buttons ───────────────────────────────────────────────────────── */
+.banner__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: inherit;
+  opacity: 0.8;
+  transition: opacity 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.banner__action:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.banner__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.banner__action--text {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

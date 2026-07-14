@@ -1,0 +1,17 @@
+/* ============================================================
+   SKELETON PULSE ANIMATION
+   Used by SkeletonComponent atom.
+   ============================================================ */
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    background-color: var(--color-surface-container);
+  }
+  50% {
+    background-color: var(--color-surface-container-high);
+  }
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}

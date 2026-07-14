@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.kpi-card {
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-1);
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+  min-height: 130px;
+}
+
+.kpi-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.kpi-card--skeleton {
+  gap: var(--spacing-sm);
+}
+
+/* Icon container */
+.kpi-card__icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-card__icon {
+  color: var(--color-on-surface-variant);
+}
+
+/* Trend badge */
+.kpi-card__trend {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px var(--spacing-xs);
+  border-radius: var(--radius-full);
+  font-size: var(--text-label-caps);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kpi-card__trend--up {
+  background-color: var(--color-success-container);
+  color: var(--color-success);
+}
+
+.kpi-card__trend--down {
+  background-color: var(--color-error-container);
+  color: var(--color-error);
+}
+
+.kpi-card__trend--neutral {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+}
+
+/* Live indicator */
+.kpi-card__live {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-label-caps);
+  font-weight: 700;
+  color: var(--color-success);
+  letter-spacing: 0.03em;
+}
+
+.kpi-card__live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Secondary label (vs avg) */
+.kpi-card__secondary-badge {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  font-size: var(--text-label-caps);
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  background-color: var(--color-surface-container);
+  padding: 3px var(--spacing-xs);
+  border-radius: var(--radius-full);
+}
+
+/* Body */
+.kpi-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.kpi-card__label {
+  font-size: var(--text-label-caps);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+.kpi-card__value {
+  font-size: var(--text-headline-md);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}

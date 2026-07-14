@@ -1,0 +1,27 @@
+<div class="ops-page">
+  <header class="ops-page__header">
+    <div>
+      <h1 class="ops-page__title">AI Operations Assistant</h1>
+      <p class="ops-page__sub">Enterprise ops copilot for cashiers, managers, and kitchen supervisors</p>
+    </div>
+    <div class="ops-page__toolbar">
+      <button type="button" class="ops-page__btn" (click)="clearConversation()" [disabled]="!facade.activeMessages().length">
+        <lucide-icon [img]="ClearIcon" [size]="14" aria-hidden="true" />
+        Clear
+      </button>
+      <button type="button" class="ops-page__btn" (click)="exportConversation()" [disabled]="!facade.activeMessages().length">
+        <lucide-icon [img]="DownloadIcon" [size]="14" aria-hidden="true" />
+        Export
+      </button>
+    </div>
+  </header>
+
+  <div class="ops-page__layout">
+    <app-ops-chat-sidebar class="ops-page__sidebar" />
+
+    <section class="ops-page__main">
+      <app-ops-chat-thread class="ops-page__thread" />
+      <app-ops-chat-composer class="ops-page__composer" />
+    </section>
+  </div>
+</div>

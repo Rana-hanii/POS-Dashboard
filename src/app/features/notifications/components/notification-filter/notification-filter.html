@@ -1,0 +1,25 @@
+<section class="quick-filters" aria-label="Quick filters">
+  <header class="quick-filters__header">
+    <h2 class="quick-filters__title">Quick Filters</h2>
+  </header>
+
+  <ul class="quick-filters__list" role="list">
+    @for (f of FILTERS; track f.value) {
+      <li>
+        <button
+          type="button"
+          class="quick-filters__row"
+          [class.quick-filters__row--active]="facade.filter() === f.value"
+          (click)="facade.setFilter(f.value)"
+          [attr.aria-pressed]="facade.filter() === f.value"
+        >
+          <span class="quick-filters__dot quick-filters__dot--{{ f.tone }}" aria-hidden="true"></span>
+          <span class="quick-filters__label">{{ f.label }}</span>
+          @if (countFor(f) !== null) {
+            <span class="quick-filters__count">{{ countFor(f) }}</span>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+</section>

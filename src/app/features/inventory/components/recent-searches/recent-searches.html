@@ -1,0 +1,44 @@
+@if (facade.recentSearches().length > 0) {
+  <div class="recent" role="region" aria-label="Recent searches">
+
+    <div class="recent__header">
+      <span class="recent__title">
+        <lucide-icon [img]="ClockIcon" [size]="13" aria-hidden="true" />
+        Recent
+      </span>
+      <button
+        class="recent__clear-all"
+        type="button"
+        aria-label="Clear all recent searches"
+        (click)="clearAll()"
+      >
+        <lucide-icon [img]="ClearAllIcon" [size]="12" aria-hidden="true" />
+        Clear all
+      </button>
+    </div>
+
+    <div class="recent__chips" role="list">
+      @for (search of facade.recentSearches(); track trackSearch($index, search)) {
+        <button
+          class="recent__chip"
+          type="button"
+          role="listitem"
+          [attr.aria-label]="'Search again: ' + search.query + ', ' + search.resultCount + ' results'"
+          (click)="select(search.query)"
+        >
+          <span class="recent__chip-query">{{ search.query }}</span>
+          <span class="recent__chip-count">{{ search.resultCount }}</span>
+          <span
+            class="recent__chip-remove"
+            role="button"
+            [attr.aria-label]="'Remove ' + search.query + ' from history'"
+            (click)="remove(search.query, $event)"
+          >
+            <lucide-icon [img]="RemoveIcon" [size]="10" aria-hidden="true" />
+          </span>
+        </button>
+      }
+    </div>
+
+  </div>
+}

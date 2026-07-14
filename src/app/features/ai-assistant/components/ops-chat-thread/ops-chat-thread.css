@@ -1,0 +1,67 @@
+.thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.thread__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  min-height: 320px;
+  max-height: min(62vh, 640px);
+}
+.thread__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 640px;
+  padding: var(--spacing-lg) 0;
+}
+.welcome__icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+}
+.welcome__title {
+  margin: 0;
+  font-size: var(--text-headline-sm);
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+.welcome__sub {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  line-height: 1.5;
+  font-size: var(--text-body-md);
+}
+.thread__error {
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  font-size: 13px;
+}
+.thread__retry {
+  border: none; background: var(--color-error); color: var(--color-on-error);
+  border-radius: var(--radius); padding: 6px 12px; font-weight: 700; cursor: pointer;
+}
+.thread__scroll-btn {
+  position: absolute; right: 20px; bottom: 12px;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: var(--shadow-2);
+}

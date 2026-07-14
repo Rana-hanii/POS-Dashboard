@@ -1,3 +1,240 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   GOOGLE FONTS — Must be first @import (CSS spec requirement)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 @import 'tailwindcss';
+
+/* ============================================================
+   EPICUREAN ENTERPRISE — Design Tokens
+   Synchronized with DESIGN.md frontmatter and component specs.
+   All components reference ONLY these tokens — never raw values.
+   ============================================================ */
+
+@theme {
+  /* ----------------------------------------------------------
+     Color — Surface & Background
+     ---------------------------------------------------------- */
+  --color-surface:                   #fcf9f8;
+  --color-surface-dim:               #dcd9d9;
+  --color-surface-bright:            #fcf9f8;
+  --color-surface-container-lowest:  #ffffff;
+  --color-surface-container-low:     #f6f3f2;
+  --color-surface-container:         #f0eded;
+  --color-surface-container-high:    #eae7e7;
+  --color-surface-container-highest: #e5e2e1;
+  --color-background:                #fcf9f8;
+
+  /* ----------------------------------------------------------
+     Color — On-Surface (text on light surfaces)
+     ---------------------------------------------------------- */
+  --color-on-surface:          #1b1c1c;
+  --color-on-surface-variant:  #4f4537;
+  --color-inverse-surface:     #303030;
+  --color-inverse-on-surface:  #f3f0ef;
+
+  /* ----------------------------------------------------------
+     Color — Outline (borders, dividers)
+     ---------------------------------------------------------- */
+  --color-outline:         #817565;
+  --color-outline-variant: #d2c4b2;
+
+  /* ----------------------------------------------------------
+     Color — Primary (Gold — premium brand accent)
+     ---------------------------------------------------------- */
+  --color-primary:            #7d5800;
+  --color-on-primary:         #ffffff;
+  --color-primary-container:  #d7a74f;
+  --color-on-primary-container: #593d00;
+  --color-inverse-primary:    #f1bf64;
+  --color-surface-tint:       #7d5800;
+  --color-primary-fixed:      #ffdea9;
+  --color-primary-fixed-dim:  #f1bf64;
+  --color-on-primary-fixed:   #271900;
+  --color-on-primary-fixed-variant: #5f4100;
+
+  /* ----------------------------------------------------------
+     Color — Secondary (warm taupe)
+     ---------------------------------------------------------- */
+  --color-secondary:           #645e4f;
+  --color-on-secondary:        #ffffff;
+  --color-secondary-container: #e8dfcc;
+  --color-on-secondary-container: #696253;
+  --color-secondary-fixed:     #ebe1cf;
+  --color-secondary-fixed-dim: #cfc6b3;
+  --color-on-secondary-fixed:  #1f1b10;
+  --color-on-secondary-fixed-variant: #4c4638;
+
+  /* ----------------------------------------------------------
+     Color — Tertiary (blue — data / info indicators)
+     ---------------------------------------------------------- */
+  --color-tertiary:            #375f96;
+  --color-on-tertiary:         #ffffff;
+  --color-tertiary-container:  #8ab0ec;
+  --color-on-tertiary-container: #144277;
+  --color-tertiary-fixed:      #d5e3ff;
+  --color-tertiary-fixed-dim:  #a7c8ff;
+  --color-on-tertiary-fixed:   #001c3b;
+  --color-on-tertiary-fixed-variant: #1b477d;
+
+  /* ----------------------------------------------------------
+     Color — Error / Semantic
+     ---------------------------------------------------------- */
+  --color-error:           #ba1a1a;
+  --color-on-error:        #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Semantic status (operational)  */
+  --color-success:              #1a6b3a;
+  --color-on-success:           #ffffff;
+  --color-success-container:    #c3efce;
+  --color-on-success-container: #0f3d21;
+  --color-warning:              #7a4f00;
+  --color-on-warning:           #ffffff;
+  --color-warning-container:    #ffe0b5;
+  --color-on-warning-container: #4a3000;
+  --color-info:                 #0369a1;
+  --color-on-info:              #ffffff;
+  --color-info-container:       #e0f2fe;
+  --color-on-info-container:    #0c4a6e;
+  --color-neutral:              #57606a;
+  --color-on-neutral:           #ffffff;
+  --color-neutral-container:    #e4e6e8;
+  --color-on-neutral-container: #33383d;
+
+  /* ----------------------------------------------------------
+     Color — Sidebar (dark shell)
+     ---------------------------------------------------------- */
+  --color-sidebar:            #1d1d1f;
+  --color-sidebar-surface:    #2a2a2c;
+  --color-sidebar-active:     #3a3729;
+  --color-sidebar-on-surface: #e5e2e1;
+  --color-sidebar-muted:      #8a8580;
+  --color-sidebar-border:     #2f2f31;
+
+  /* ----------------------------------------------------------
+     Color — Surface Variant
+     ---------------------------------------------------------- */
+  --color-surface-variant: #e5e2e1;
+
+  /* ----------------------------------------------------------
+     Typography — Font Families
+     ---------------------------------------------------------- */
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-body:    'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+
+  /* ----------------------------------------------------------
+     Typography — Size Scale (matching DESIGN.md)
+     ---------------------------------------------------------- */
+  --text-display-lg: 3rem;       /* 48px — display */
+  --text-headline-lg: 2rem;      /* 32px — page titles */
+  --text-headline-md: 1.5rem;    /* 24px — section titles */
+  --text-headline-sm: 1.125rem;  /* 18px — card titles */
+  --text-body-lg: 1rem;          /* 16px — body */
+  --text-body-md: 0.875rem;      /* 14px — secondary body */
+  --text-label-md: 0.75rem;      /* 12px — labels */
+  --text-label-caps: 0.6875rem;  /* 11px — uppercase labels */
+
+  /* ----------------------------------------------------------
+     Border Radius
+     ---------------------------------------------------------- */
+  --radius-sm:   0.25rem;  /* 4px */
+  --radius:      0.5rem;   /* 8px */
+  --radius-md:   0.75rem;  /* 12px — buttons, inputs */
+  --radius-lg:   1rem;     /* 16px */
+  --radius-xl:   1.25rem;  /* 20px — cards, dialogs */
+  --radius-2xl:  1.5rem;   /* 24px — large containers */
+  --radius-full: 9999px;   /* pills, avatars */
+
+  /* ----------------------------------------------------------
+     Spacing Scale (4px base grid)
+     ---------------------------------------------------------- */
+  --spacing-base: 0.25rem;   /* 4px */
+  --spacing-xs:   0.5rem;    /* 8px */
+  --spacing-sm:   0.75rem;   /* 12px */
+  --spacing-md:   1rem;      /* 16px */
+  --spacing-lg:   1.5rem;    /* 24px */
+  --spacing-xl:   2rem;      /* 32px */
+  --spacing-2xl:  3rem;      /* 48px */
+  --spacing-3xl:  4rem;      /* 64px */
+
+  /* ----------------------------------------------------------
+     Layout
+     ---------------------------------------------------------- */
+  --sidebar-width:        17.5rem; /* 280px */
+  --topbar-height:        4rem;    /* 64px */
+  --content-max-width:    85rem;   /* 1360px */
+  --page-margin-desktop:  2.5rem;  /* 40px */
+  --page-margin-mobile:   1rem;    /* 16px */
+  --gutter:               1.5rem;  /* 24px */
+
+  /* ----------------------------------------------------------
+     Elevation — Soft ambient shadows (tonal layering first)
+     ---------------------------------------------------------- */
+  --shadow-1: 0px 1px 3px rgba(29, 29, 31, 0.06), 0px 1px 2px rgba(29, 29, 31, 0.04);
+  --shadow-2: 0px 4px 20px rgba(29, 29, 31, 0.04);
+  --shadow-3: 0px 8px 30px rgba(29, 29, 31, 0.06);
+  --shadow-4: 0px 12px 40px rgba(29, 29, 31, 0.08);
+
+  /* ----------------------------------------------------------
+     Motion — Duration
+     ---------------------------------------------------------- */
+  --duration-instant: 0ms;
+  --duration-fast:    100ms;
+  --duration-base:    200ms;
+  --duration-slow:    300ms;
+  --duration-enter:   400ms;
+
+  /* ----------------------------------------------------------
+     Motion — Easing
+     ---------------------------------------------------------- */
+  --ease-standard:    cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate:  cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate:  cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   GLOBAL BASE STYLES
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   GLOBAL PARTIALS
+   Split by concern — see src/styles/ for animations, theme
+   variants and reusable utilities shared across features.
+   ============================================================ */
+
+@import './styles/utilities/_focus.css';
+@import './styles/utilities/_scrollbar.css';
+@import './styles/animations/_shimmer.css';
+@import './styles/animations/_skeleton.css';
+@import './styles/components/_theme.css';
+@import './styles/components/_density.css';
+@import './styles/components/_card.css';
+
+/* Google Fonts import is at the top of this file (CSS spec requires
+   all @import rules before any other declarations). */

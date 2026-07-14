@@ -1,0 +1,61 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--spacing-md);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  height: 100%;
+  min-height: 480px;
+  max-height: min(78vh, 820px);
+  overflow-y: auto;
+}
+.sidebar__new {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 10px;
+  background: var(--color-primary); color: var(--color-on-primary);
+  border: none; border-radius: var(--radius); font-weight: 700; cursor: pointer;
+  font-family: var(--font-body);
+}
+.sidebar__search {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: var(--radius);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container);
+  color: var(--color-outline);
+}
+.sidebar__search input {
+  border: none; outline: none; background: transparent; width: 100%;
+  font-family: var(--font-body); font-size: 13px; color: var(--color-on-surface);
+}
+.sidebar__heading {
+  margin: 0 0 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--color-outline);
+}
+.sidebar__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sidebar__row { display: flex; align-items: center; gap: 4px; }
+.sidebar__item {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  border: none; background: transparent; text-align: left;
+  padding: 8px 10px; border-radius: var(--radius);
+  color: var(--color-on-surface); font-size: 13px; cursor: pointer;
+  font-family: var(--font-body); min-width: 0;
+}
+.sidebar__item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar__item:hover { background: var(--color-surface-container); }
+.sidebar__item--active {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary); font-weight: 600;
+}
+.sidebar__actions { display: flex; gap: 2px; opacity: 0; }
+.sidebar__row:hover .sidebar__actions { opacity: 1; }
+.icon {
+  border: none; background: transparent; color: var(--color-outline);
+  width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; cursor: pointer;
+}
+.icon:hover { background: var(--color-surface-container); color: var(--color-on-surface); }
+.sidebar__empty {
+  font-size: 12px; color: var(--color-on-surface-variant); padding: 8px 10px;
+}

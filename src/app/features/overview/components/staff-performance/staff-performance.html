@@ -1,0 +1,76 @@
+<section class="staff-card" aria-label="Staff Performance">
+  <h2 class="staff-card__title">Staff Performance</h2>
+
+  @if (loading()) {
+    <!-- Skeleton rows -->
+    <div class="staff-card__list" aria-hidden="true">
+      @for (row of skeletonRows; track row) {
+        <div class="staff-row staff-row--skeleton">
+          <app-skeleton variant="circle" width="40px" />
+          <div class="staff-row__info">
+            <app-skeleton variant="text" width="90px" height="12px" />
+            <app-skeleton variant="text" width="60px" height="10px" />
+          </div>
+          <div class="staff-row__right">
+            <app-skeleton variant="text" width="50px" height="12px" />
+            <app-skeleton variant="rect"  width="100%" height="4px" />
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (staff().length === 0) {
+    <!-- Empty state -->
+    <div class="staff-card__empty" role="status">
+      <p>No staff data available.</p>
+    </div>
+  } @else {
+    <!-- Staff list -->
+    <ul class="staff-card__list" role="list">
+      @for (member of staff(); track member.id) {
+        <li class="staff-row" role="listitem">
+          <app-avatar
+            [name]="member.name"
+            size="md"
+            [attr.aria-hidden]="true"
+          />
+          <div class="staff-row__info">
+            <span class="staff-row__name">{{ member.name }}</span>
+            <span class="staff-row__role">{{ member.role }}</span>
+          </div>
+          <div class="staff-row__right">
+            <span
+              class="staff-row__revenue"
+              [attr.aria-label]="member.name + ': ' + formatRevenue(member.revenueCents)"
+            >
+              {{ formatRevenue(member.revenueCents) }}
+            </span>
+            <div
+              class="staff-row__bar-track"
+              role="progressbar"
+              [attr.aria-valuenow]="member.revenuePercent"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-label]="member.revenuePercent + '% of top revenue'"
+            >
+              <div
+                class="staff-row__bar-fill"
+                [style.width.%]="member.revenuePercent"
+              ></div>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <!-- Footer -->
+    <div class="staff-card__footer">
+      <a
+        routerLink="/reports"
+        class="staff-card__view-all"
+        aria-label="View all staff in Reports"
+      >
+        View All Staff
+      </a>
+    </div>
+  }
+</section>

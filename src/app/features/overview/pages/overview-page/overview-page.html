@@ -1,0 +1,105 @@
+<div class="overview">
+
+  <!-- ── Page Header ────────────────────────────────────────────── -->
+  <header class="overview__header">
+    <div class="overview__header-text">
+      <h1 class="overview__title">Executive Dashboard</h1>
+      <p class="overview__subtitle">
+        Real-time operational overview for today,
+        <time [attr.datetime]="todayLabel">{{ todayLabel }}</time>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ── Error State ────────────────────────────────────────────── -->
+  @if (facade.hasError()) {
+    <div class="overview__error" role="alert" aria-live="assertive">
+      <lucide-icon [img]="icons.AlertCircle" [size]="24" aria-hidden="true" />
+      <div class="overview__error-text">
+        <strong>Unable to load dashboard</strong>
+        <span>{{ facade.errorMessage() }}</span>
+      </div>
+      <button
+        type="button"
+        class="overview__retry-btn"
+        (click)="retry()"
+        aria-label="Retry loading dashboard"
+      >
+        <lucide-icon [img]="icons.RefreshCw" [size]="14" aria-hidden="true" />
+        Try Again
+      </button>
+    </div>
+  }
+
+  <!-- ── KPI Cards ──────────────────────────────────────────────── -->
+  <section
+    class="overview__kpi-grid"
+    aria-label="Key performance indicators"
+  >
+    @if (facade.isLoading()) {
+      @for (n of kpiSkeletons; track n) {
+        <app-kpi-card [loading]="true" />
+      }
+    } @else {
+      @for (metric of facade.metrics(); track metric.id) {
+        <app-kpi-card [metric]="metric" [loading]="false" />
+      }
+    }
+  </section>
+
+  <!-- ── Middle Row: Chart + Staff ─────────────────────────────── -->
+  @defer (on viewport; prefetch on idle) {
+    <section class="overview__middle-row" aria-label="Revenue and staff overview">
+      <div class="overview__chart-col">
+        <app-revenue-chart
+          [series]="facade.chartSeries()"
+          [categories]="facade.chartCategories()"
+          [period]="facade.chartPeriod()"
+          [loading]="facade.isLoading()"
+          (periodChange)="onChartPeriodChange($event)"
+        />
+      </div>
+      <div class="overview__staff-col">
+        <app-staff-performance
+          [staff]="facade.staff()"
+          [loading]="facade.isLoading()"
+        />
+      </div>
+    </section>
+  } @placeholder {
+    <section class="overview__middle-row overview__middle-row--skeleton" aria-hidden="true">
+      <div class="overview__chart-col">
+        <div class="overview__skeleton-card">
+          <app-skeleton variant="text" width="160px" height="18px" />
+          <app-skeleton variant="rect" width="100%" height="220px" />
+        </div>
+      </div>
+      <div class="overview__staff-col">
+        <div class="overview__skeleton-card">
+          <app-skeleton variant="text" width="140px" height="18px" />
+          <app-skeleton variant="rect" width="100%" height="60px" />
+          <app-skeleton variant="rect" width="100%" height="60px" />
+          <app-skeleton variant="rect" width="100%" height="60px" />
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ── Popular Items ─────────────────────────────────────────── -->
+  @defer (on viewport; prefetch on idle) {
+    <section aria-label="Popular menu items">
+      <app-popular-items
+        [items]="facade.popularItems()"
+        [loading]="facade.isLoading() || facade.itemsLoading()"
+        [activePeriod]="facade.popularItemsPeriod()"
+        (periodChange)="onPopularItemsPeriodChange($event)"
+      />
+    </section>
+  } @placeholder {
+    <div class="overview__skeleton-card" aria-hidden="true">
+      <app-skeleton variant="text" width="120px" height="18px" />
+      <app-skeleton variant="rect" width="100%" height="160px" />
+    </div>
+  }
+
+</div>

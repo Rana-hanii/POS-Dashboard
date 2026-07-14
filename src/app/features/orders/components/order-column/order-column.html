@@ -1,0 +1,50 @@
+<section
+  class="order-column"
+  [class]="'order-column ' + column().colorClass"
+  role="region"
+  [attr.aria-label]="column().label + ' orders, ' + column().orders.length + ' total'"
+>
+  <!-- ── Column Header ───────────────────────────────────────────────── -->
+  <header class="order-column__header">
+    <span class="order-column__dot" aria-hidden="true"></span>
+    <h2 class="order-column__title">{{ column().label }}</h2>
+    <span
+      class="order-column__count"
+      [attr.aria-label]="column().orders.length + ' orders'"
+    >{{ column().orders.length }}</span>
+  </header>
+
+  <!-- ── Card List ──────────────────────────────────────────────────── -->
+  <div class="order-column__body" role="list">
+
+    @if (isLoading() && column().orders.length === 0) {
+      <!-- Loading skeletons -->
+      @for (sk of [1, 2, 3]; track sk) {
+        <div class="order-column__skeleton" role="listitem" aria-hidden="true">
+          <div class="sk-line sk-line--short"></div>
+          <div class="sk-line sk-line--full"></div>
+          <div class="sk-line sk-line--medium"></div>
+        </div>
+      }
+    } @else if (column().orders.length === 0) {
+      <!-- Empty state -->
+      <div class="order-column__empty" role="listitem">
+        <lucide-icon [img]="EmptyIcon" size="28" aria-hidden="true" />
+        <p class="order-column__empty-text">No {{ column().label.toLowerCase() }} orders</p>
+      </div>
+    } @else {
+      @for (order of column().orders; track order.id) {
+        <div role="listitem">
+          <app-order-card
+            [order]="order"
+            [isUpdating]="updatingIds().has(order.id)"
+            [isSelected]="selectedId() === order.id"
+            (viewDetails)="viewDetails.emit($event)"
+            (advanceStatus)="advanceStatus.emit($event)"
+            (cancel)="cancel.emit($event)"
+          />
+        </div>
+      }
+    }
+  </div>
+</section>

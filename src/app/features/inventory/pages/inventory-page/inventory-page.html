@@ -1,0 +1,78 @@
+<div class="inv-page">
+
+  <!-- ── Page header ─────────────────────────────────────────────────────── -->
+  <header class="inv-page__header">
+    <h1 class="inv-page__title">Menu Inventory</h1>
+
+    <!-- Toolbar -->
+    <div class="inv-page__toolbar">
+      <app-search-filters />
+
+      <!-- Right: action buttons -->
+      <div class="inv-page__actions">
+        <button
+          class="btn-advanced"
+          type="button"
+          (click)="toggleAdvanced()"
+          [attr.aria-expanded]="showAdvanced()"
+          aria-controls="advanced-search"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Advanced Filters
+        </button>
+
+        <button class="btn-new-product" type="button" aria-label="Add new product">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          New Product
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Advanced search (expandable) ────────────────────────────────────── -->
+  @if (showAdvanced()) {
+    <div id="advanced-search" class="inv-page__advanced">
+      <app-search-input />
+      @if (facade.recentSearches().length > 0) {
+        <app-recent-searches />
+      }
+    </div>
+  }
+
+  <!-- ── Results area ─────────────────────────────────────────────────────── -->
+  <div class="inv-page__results">
+    @if (facade.isSearching() && facade.results().length === 0) {
+      <!-- Loading skeleton grid -->
+      <div class="skeleton-grid" aria-hidden="true">
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+          <div class="skeleton-card">
+            <div class="skeleton-card__img"></div>
+            <div class="skeleton-card__body">
+              <div class="skeleton-card__line skeleton-card__line--lg"></div>
+              <div class="skeleton-card__line"></div>
+              <div class="skeleton-card__line skeleton-card__line--sm"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (facade.isEmpty()) {
+      <app-search-empty-state />
+    } @else {
+      <app-product-result-list [products]="facade.results()" />
+    }
+  </div>
+
+  <!-- ── Analytics panel (deferred) ──────────────────────────────────────── -->
+  @defer (on viewport) {
+    <div class="inv-page__analytics">
+      <app-search-analytics-panel />
+    </div>
+  } @placeholder {
+    <div class="inv-page__analytics-placeholder" aria-hidden="true"></div>
+  }
+
+</div>

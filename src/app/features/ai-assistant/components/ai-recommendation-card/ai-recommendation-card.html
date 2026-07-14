@@ -1,0 +1,93 @@
+<article
+  class="ui-card rec-card"
+  [class.rec-card--resolved]="recommendation().isResolved"
+  [class.rec-card--dismissed]="recommendation().isDismissed"
+  [class]="'ui-card rec-card rec-card--sev-' + recommendation().severity"
+  [@fadeIn]
+  role="article"
+  [attr.aria-label]="typeLabel() + ': ' + recommendation().title"
+>
+
+  <!-- Header row -->
+  <div class="rec-card__header">
+    <div class="rec-card__type">
+      <lucide-icon [img]="typeIcon()" size="12" aria-hidden="true" />
+      <span class="rec-card__type-label">{{ typeLabel() }}</span>
+    </div>
+    <app-badge [variant]="severityVariant()" size="sm">
+      {{ recommendation().severity }}
+    </app-badge>
+    <span class="rec-card__confidence" [attr.aria-label]="confidencePercent() + '% confidence'">
+      {{ confidencePercent() }}%
+    </span>
+  </div>
+
+  <!-- Title -->
+  <h4 class="rec-card__title" [class.rec-card__title--resolved]="recommendation().isResolved">
+    {{ recommendation().title }}
+  </h4>
+
+  <!-- Description -->
+  <p class="rec-card__description">{{ recommendation().description }}</p>
+
+  <!-- Suggested action -->
+  @if (recommendation().suggestedAction) {
+    <div class="rec-card__action" role="note">
+      <lucide-icon [img]="ZapIcon" size="11" aria-hidden="true" />
+      <span>{{ recommendation().suggestedAction }}</span>
+    </div>
+  }
+
+  <!-- Confidence bar -->
+  <div class="rec-card__confidence-track" role="progressbar"
+    [attr.aria-valuenow]="confidencePercent()"
+    aria-valuemin="0" aria-valuemax="100"
+    [attr.aria-label]="'Confidence: ' + confidencePercent() + '%'"
+  >
+    <div
+      class="rec-card__confidence-fill"
+      [style.width]="confidencePercent() + '%'"
+    ></div>
+  </div>
+
+  <!-- Footer actions -->
+  @if (isActionable()) {
+    <div class="rec-card__footer">
+      <button
+        type="button"
+        class="rec-btn rec-btn--ghost"
+        aria-label="Copy recommendation"
+        (click)="onCopy()"
+      >
+        <lucide-icon [img]="CopyIcon" size="11" aria-hidden="true" />
+        Copy
+      </button>
+      <button
+        type="button"
+        class="rec-btn rec-btn--resolve"
+        aria-label="Mark as resolved"
+        (click)="onResolve()"
+      >
+        <lucide-icon [img]="CheckIcon" size="11" aria-hidden="true" />
+        Resolve
+      </button>
+      <button
+        type="button"
+        class="rec-btn rec-btn--dismiss"
+        aria-label="Dismiss recommendation"
+        (click)="onDismiss()"
+      >
+        <lucide-icon [img]="XIcon" size="11" aria-hidden="true" />
+        Dismiss
+      </button>
+    </div>
+  }
+
+  @if (recommendation().isResolved) {
+    <div class="rec-card__resolved-badge" role="status" aria-label="Resolved">
+      <lucide-icon [img]="CheckIcon" size="12" aria-hidden="true" />
+      Resolved
+    </div>
+  }
+
+</article>

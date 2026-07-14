@@ -1,0 +1,108 @@
+/* ── Count header ─────────────────────────────────────────────────────────── */
+.grid-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-body);
+}
+
+.grid-header__count {
+  font-size: var(--text-body-md);
+  color: var(--color-outline);
+  font-weight: 500;
+}
+
+.grid-header__refreshing {
+  font-size: var(--text-label-md);
+  color: var(--color-primary);
+  font-style: italic;
+}
+
+/* ── Virtual scroll viewport ─────────────────────────────────────────────── */
+.product-grid-viewport {
+  height: min(70vh, 960px);
+  width: 100%;
+}
+
+.product-grid-viewport .cdk-virtual-scroll-content-wrapper {
+  width: 100%;
+}
+
+/* ── 4-column grid ─────────────────────────────────────────────────────────── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-lg);
+  align-items: stretch;
+  padding-bottom: var(--spacing-xs);
+}
+
+@media (max-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Load more ─────────────────────────────────────────────────────────────── */
+.grid-load-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-xl) 0 var(--spacing-xs);
+}
+
+.load-more-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  background: var(--color-surface-container-lowest);
+  border: 1.5px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background: var(--color-secondary-container);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.load-more-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.load-more-btn__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-outline-variant);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

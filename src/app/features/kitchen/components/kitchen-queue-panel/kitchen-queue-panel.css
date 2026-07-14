@@ -1,0 +1,101 @@
+.queue-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  overflow: hidden;
+}
+.queue-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+  flex-shrink: 0;
+}
+.queue-panel__title {
+  margin: 0;
+  font-size: var(--text-body-md);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+.queue-panel__count {
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  font-weight: 500;
+}
+.queue-panel__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-xs) 0;
+}
+.queue-panel__empty {
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body-sm);
+}
+
+/* ── Queue item ────────────────────────────────────────────── */
+.queue-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 8px var(--spacing-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+  transition: background 0.15s;
+}
+.queue-item:hover { background: var(--color-surface-container-high, color-mix(in srgb, var(--color-surface) 50%, transparent)); }
+.queue-item:last-child { border-bottom: none; }
+.queue-item--delayed { background: color-mix(in srgb, var(--color-error) 5%, transparent); }
+.queue-item--delayed:hover { background: color-mix(in srgb, var(--color-error) 8%, transparent); }
+
+.queue-item__num {
+  font-size: var(--text-body-md);
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+.queue-item__hash {
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+}
+.queue-item__badges { display: flex; gap: 4px; flex-wrap: wrap; }
+.queue-item__timing {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+}
+.queue-item__wait { display: flex; align-items: center; gap: 4px; }
+.queue-item__delay {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-error);
+  font-weight: 500;
+}
+.queue-item__eta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* ── Badges ────────────────────────────────────────────────── */
+.badge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.badge--normal   { background: color-mix(in srgb, var(--color-neutral) 15%, transparent); color: var(--color-neutral); }
+.badge--priority { background: color-mix(in srgb, var(--color-warning) 15%, transparent); color: var(--color-warning); }
+.badge--vip      { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); }
+.badge--station  { background: color-mix(in srgb, var(--color-secondary) 15%, transparent); color: var(--color-secondary); }

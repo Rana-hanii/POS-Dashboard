@@ -1,0 +1,177 @@
+<section class="items-card" aria-label="Popular Items">
+
+  <!-- ── Header ──────────────────────────────────────────────────────── -->
+  <div class="items-card__header">
+    <div class="items-card__title-group">
+      <h2 class="items-card__title">Popular Items</h2>
+      <p class="items-card__subtitle">Best-performing menu items by quantity sold</p>
+    </div>
+
+    <!-- Custom period dropdown -->
+    <div class="period-dropdown" [class.period-dropdown--open]="isDropdownOpen()">
+      <button
+        type="button"
+        class="period-dropdown__trigger"
+        [disabled]="loading()"
+        [attr.aria-expanded]="isDropdownOpen()"
+        aria-haspopup="listbox"
+        aria-label="Filter by period: {{ activePeriodLabel() }}"
+        (click)="toggleDropdown()"
+      >
+        <span>{{ activePeriodLabel() }}</span>
+        <svg
+          class="period-dropdown__chevron"
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      @if (isDropdownOpen()) {
+        <ul
+          class="period-dropdown__panel"
+          role="listbox"
+          [attr.aria-label]="'Select period'"
+        >
+          @for (opt of periodOptions; track opt.value) {
+            <li
+              class="period-dropdown__option"
+              [class.period-dropdown__option--active]="opt.value === activePeriod()"
+              role="option"
+              [attr.aria-selected]="opt.value === activePeriod()"
+              tabindex="0"
+              (click)="selectPeriod(opt.value)"
+              (keydown)="onOptionKeydown($event, opt.value)"
+            >
+              @if (opt.value === activePeriod()) {
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  class="period-dropdown__check"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              } @else {
+                <span class="period-dropdown__check period-dropdown__check--empty"></span>
+              }
+              {{ opt.label }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  <!-- ── Table ────────────────────────────────────────────────────────── -->
+  <div
+    class="items-card__table-wrap"
+    role="region"
+    aria-label="Popular items table"
+    tabindex="0"
+  >
+    <table class="items-table" aria-label="Popular menu items">
+      <thead>
+        <tr class="items-table__head-row">
+          <th class="items-table__th items-table__th--item" scope="col">Item Name</th>
+          <th class="items-table__th" scope="col">Category</th>
+          <th class="items-table__th items-table__th--num" scope="col">Qty Sold</th>
+          <th class="items-table__th items-table__th--num" scope="col">Revenue</th>
+          <th class="items-table__th items-table__th--num" scope="col">Trend</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (loading()) {
+          @for (row of skeletonRows; track row) {
+            <tr class="items-table__row" aria-hidden="true">
+              <td class="items-table__td items-table__td--item">
+                <div class="items-table__item-cell">
+                  <app-skeleton variant="rect" width="44px" height="44px" />
+                  <app-skeleton variant="text" width="130px" />
+                </div>
+              </td>
+              <td class="items-table__td"><app-skeleton variant="text" width="80px" /></td>
+              <td class="items-table__td items-table__td--num"><app-skeleton variant="text" width="30px" /></td>
+              <td class="items-table__td items-table__td--num"><app-skeleton variant="text" width="70px" /></td>
+              <td class="items-table__td items-table__td--num"><app-skeleton variant="text" width="44px" /></td>
+            </tr>
+          }
+        } @else if (items().length === 0) {
+          <tr>
+            <td colspan="5" class="items-table__empty" role="cell">
+              No popular items data available.
+            </td>
+          </tr>
+        } @else {
+          @for (item of items(); track item.id) {
+            <tr class="items-table__row">
+
+              <!-- Item name + thumbnail -->
+              <td class="items-table__td items-table__td--item">
+                <div class="items-table__item-cell">
+                  <div
+                    class="items-table__thumb"
+                    [attr.aria-label]="item.name + ' thumbnail'"
+                    role="img"
+                  >
+                    @if (item.imageUrl) {
+                      <img
+                        [ngSrc]="item.imageUrl"
+                        [alt]="item.name"
+                        class="items-table__thumb-img"
+                        width="44"
+                        height="44"
+                      />
+                    }
+                  </div>
+                  <span class="items-table__name">{{ item.name }}</span>
+                </div>
+              </td>
+
+              <!-- Category -->
+              <td class="items-table__td">
+                <span class="items-table__category">{{ item.category }}</span>
+              </td>
+
+              <!-- Qty Sold -->
+              <td class="items-table__td items-table__td--num">
+                <span class="items-table__qty">{{ item.qtySold }}</span>
+              </td>
+
+              <!-- Revenue -->
+              <td class="items-table__td items-table__td--num">
+                <span class="items-table__revenue">{{ formatRevenue(item.revenueCents) }}</span>
+              </td>
+
+              <!-- Trend -->
+              <td class="items-table__td items-table__td--num">
+                <app-badge
+                  [variant]="trendVariant(item.trendPercent)"
+                  size="sm"
+                  [ariaLabel]="'Trend: ' + trendLabel(item.trendPercent)"
+                >
+                  {{ trendLabel(item.trendPercent) }}
+                </app-badge>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

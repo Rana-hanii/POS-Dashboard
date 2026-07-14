@@ -1,0 +1,60 @@
+<section class="analytics" aria-label="Search analytics">
+
+  <div class="analytics__header">
+    <lucide-icon [img]="TrendIcon" [size]="16" aria-hidden="true" />
+    <h3 class="analytics__title">Search Insights</h3>
+    <span class="analytics__total">
+      {{ facade.analytics().totalSearches }} searches
+    </span>
+  </div>
+
+  <div class="analytics__grid">
+
+    <!-- ── Top queries ──────────────────────────────────────────────────── -->
+    <div class="analytics__card">
+      <div class="analytics__card-header">
+        <lucide-icon [img]="SearchIcon" [size]="13" aria-hidden="true" />
+        Top Queries
+      </div>
+      @if (facade.analytics().topQueries.length > 0) {
+        <ol class="analytics__list" aria-label="Top search queries">
+          @for (item of facade.analytics().topQueries; track trackQuery($index, item)) {
+            <li class="analytics__list-item">
+              <span class="analytics__query">{{ item.query }}</span>
+              <span class="analytics__count">{{ item.count }}×</span>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="analytics__empty">No queries yet</p>
+      }
+    </div>
+
+    <!-- ── Zero-result queries ──────────────────────────────────────────── -->
+    <div class="analytics__card analytics__card--warn">
+      <div class="analytics__card-header">
+        <lucide-icon [img]="NoResultIcon" [size]="13" aria-hidden="true" />
+        Zero-Result Queries
+      </div>
+      @if (facade.analytics().zeroResultQueries.length > 0) {
+        <ul class="analytics__list" aria-label="Queries with no results">
+          @for (query of facade.analytics().zeroResultQueries; track query) {
+            <li class="analytics__list-item">
+              <span class="analytics__query">{{ query }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="analytics__empty">None — great coverage!</p>
+      }
+    </div>
+
+    <!-- ── Avg result count ─────────────────────────────────────────────── -->
+    <div class="analytics__card analytics__card--stat">
+      <div class="analytics__card-header">Avg Results</div>
+      <div class="analytics__stat">{{ facade.analytics().avgResultCount }}</div>
+      <div class="analytics__stat-label">per query</div>
+    </div>
+
+  </div>
+</section>

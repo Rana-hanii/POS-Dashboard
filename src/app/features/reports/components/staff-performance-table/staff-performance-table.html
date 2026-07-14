@@ -1,0 +1,46 @@
+<div class="staff-card">
+  <div class="staff-card__header">
+    <h3 class="staff-card__title">Top Staff Performance</h3>
+  </div>
+
+  @if (facade.isLoading()) {
+    <div class="staff-skeleton" aria-busy="true">
+      @for (_ of [1,2,3,4,5]; track _) {
+        <div class="skeleton-row"></div>
+      }
+    </div>
+  } @else if (facade.topStaff().length === 0) {
+    <p class="staff-empty">No staff data available.</p>
+  } @else {
+    <div class="staff-table" role="table" aria-label="Staff performance table">
+      <div class="staff-table__head" role="row">
+        <span role="columnheader">#</span>
+        <span role="columnheader">Name</span>
+        <span role="columnheader">Role</span>
+        <span role="columnheader" class="staff-table__num">Revenue</span>
+        @if (facade.topStaff()[0]?.ordersCount !== undefined) {
+          <span role="columnheader" class="staff-table__num">Orders</span>
+        }
+      </div>
+
+      @for (member of facade.topStaff(); track member.id; let idx = $index) {
+        <div class="staff-table__row" role="row">
+          <span class="staff-rank" role="cell">{{ idx + 1 }}</span>
+
+          <div class="staff-member" role="cell">
+            <div class="staff-avatar" aria-hidden="true">{{ initials(member.name) }}</div>
+            <span class="staff-name">{{ member.name }}</span>
+          </div>
+
+          <span class="staff-role" role="cell">{{ member.role }}</span>
+
+          <span class="staff-revenue" role="cell">{{ formatRevenue(member.revenueCents) }}</span>
+
+          @if (member.ordersCount !== undefined) {
+            <span class="staff-orders" role="cell">{{ member.ordersCount }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

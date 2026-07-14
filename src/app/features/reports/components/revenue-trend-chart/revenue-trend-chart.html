@@ -1,0 +1,40 @@
+<div class="chart-card">
+  <div class="chart-card__header">
+    <h3 class="chart-card__title">Revenue Trend</h3>
+    <div class="chart-card__toggle" role="group" aria-label="Revenue view toggle">
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.toggle-btn--active]="facade.revenueView() === 'hourly'"
+        (click)="facade.setRevenueView('hourly')"
+        [attr.aria-pressed]="facade.revenueView() === 'hourly'"
+      >Hourly</button>
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.toggle-btn--active]="facade.revenueView() === 'daily'"
+        (click)="facade.setRevenueView('daily')"
+        [attr.aria-pressed]="facade.revenueView() === 'daily'"
+      >Daily</button>
+    </div>
+  </div>
+
+  @if (facade.isLoading()) {
+    <div class="chart-skeleton" aria-busy="true" aria-label="Loading chart"></div>
+  } @else if (facade.activeRevenueData().length === 0) {
+    <div class="chart-empty">No revenue data for this period.</div>
+  } @else {
+    <apx-chart
+      [series]="series()"
+      [chart]="chartConfig()"
+      [xaxis]="xaxis()"
+      [yaxis]="yaxis()"
+      [stroke]="strokeConfig"
+      [fill]="fillConfig"
+      [dataLabels]="dataLabels"
+      [grid]="gridConfig()"
+      [tooltip]="tooltipConfig"
+      [colors]="colors()"
+    />
+  }
+</div>

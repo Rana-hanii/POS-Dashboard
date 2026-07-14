@@ -1,0 +1,57 @@
+<section class="settings-section">
+  <h2 class="settings-section__title">Offline & Sync</h2>
+  <p class="settings-section__desc">Manage the offline queue and synchronization status.</p>
+
+  <div class="settings-card">
+
+    <div class="status-row">
+      <div class="status-indicator" [class.status-indicator--online]="syncFacade.isOnline()" [class.status-indicator--offline]="!syncFacade.isOnline()">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">{{ syncFacade.isOnline() ? 'Connected' : 'Offline' }}</span>
+      </div>
+      @if (syncFacade.lastSyncedAt()) {
+        <span class="status-meta">Last sync: {{ syncFacade.lastSyncedAt() }}</span>
+      }
+    </div>
+
+    <div class="sync-stats">
+      <div class="sync-stat">
+        <span class="sync-stat__value">{{ syncFacade.queueCount() }}</span>
+        <span class="sync-stat__label">Pending</span>
+      </div>
+      <div class="sync-stat">
+        <span class="sync-stat__value sync-stat__value--error">{{ syncFacade.failedCount() }}</span>
+        <span class="sync-stat__label">Failed</span>
+      </div>
+    </div>
+
+    <div class="sync-actions">
+      <button
+        type="button"
+        class="sync-btn sync-btn--primary"
+        (click)="forceSync()"
+        [disabled]="syncFacade.isSyncing() || !syncFacade.isOnline()"
+        aria-label="Force sync"
+      >
+        <lucide-icon [img]="SyncIcon" [size]="14" [class.spin]="syncFacade.isSyncing()" aria-hidden="true" />
+        {{ syncFacade.isSyncing() ? 'Syncing…' : 'Force Sync' }}
+      </button>
+
+      @if (syncFacade.failedCount() > 0) {
+        <button type="button" class="sync-btn" (click)="retryFailed()" aria-label="Retry failed requests">
+          <lucide-icon [img]="WarnIcon" [size]="14" aria-hidden="true" />
+          Retry Failed ({{ syncFacade.failedCount() }})
+        </button>
+        <button type="button" class="sync-btn sync-btn--danger" (click)="clearFailed()" aria-label="Clear failed requests">
+          <lucide-icon [img]="ClearIcon" [size]="14" aria-hidden="true" />
+          Clear Failed
+        </button>
+      }
+    </div>
+
+    @if (syncFacade.queueCount() === 0 && syncFacade.failedCount() === 0) {
+      <p class="sync-hint">Queue is clear. Go offline and mutate data to enqueue sync work.</p>
+    }
+
+  </div>
+</section>

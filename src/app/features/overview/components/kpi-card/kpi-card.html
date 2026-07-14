@@ -1,0 +1,60 @@
+@if (loading()) {
+  <!-- Skeleton state -->
+  <app-card modifierClass="kpi-card kpi-card--skeleton" [ariaHidden]="true">
+    <div class="kpi-card__icon-wrap">
+      <app-skeleton variant="rect" width="44px" height="44px" />
+    </div>
+    <div class="kpi-card__body">
+      <app-skeleton variant="text" width="80px" height="11px" />
+      <app-skeleton variant="text" width="120px" height="28px" />
+    </div>
+  </app-card>
+} @else if (metric(); as m) {
+  <!-- Loaded state -->
+  <app-card
+    modifierClass="kpi-card"
+    [ariaLabel]="m.label + ': ' + m.value"
+  >
+    <!-- Icon -->
+    <div class="kpi-card__icon-wrap" aria-hidden="true">
+      <lucide-icon
+        [img]="resolvedIcon()"
+        [size]="22"
+        class="kpi-card__icon"
+      />
+    </div>
+
+    <!-- Trend badge (top-right) -->
+    @if (m.trend) {
+      <div
+        class="kpi-card__trend"
+        [class]="trendClass()"
+        [attr.aria-label]="'Trend: ' + m.trend.label"
+      >
+        <lucide-icon [img]="trendIcon()" [size]="12" aria-hidden="true" />
+        <span>{{ m.trend.label }}</span>
+      </div>
+    }
+
+    <!-- Live indicator (Active Orders) -->
+    @if (m.liveIndicator) {
+      <div class="kpi-card__live" aria-label="Live data">
+        <span class="kpi-card__live-dot" aria-hidden="true"></span>
+        <span>Live</span>
+      </div>
+    }
+
+    <!-- Secondary label (Total Covers — "vs avg 182") -->
+    @if (m.secondaryLabel && !m.trend && !m.liveIndicator) {
+      <div class="kpi-card__secondary-badge" aria-label="{{ m.secondaryLabel }}">
+        {{ m.secondaryLabel }}
+      </div>
+    }
+
+    <!-- Main content -->
+    <div class="kpi-card__body">
+      <p class="kpi-card__label">{{ m.label }}</p>
+      <p class="kpi-card__value">{{ m.value }}</p>
+    </div>
+  </app-card>
+}

@@ -1,0 +1,8 @@
+/* Root app component styles.
+   Layout is handled entirely by core/layout/main-layout.
+   This file is intentionally minimal. */
+
+:host {
+  display: block;
+  height: 100dvh;
+}

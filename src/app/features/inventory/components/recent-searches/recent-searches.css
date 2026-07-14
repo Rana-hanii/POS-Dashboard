@@ -1,0 +1,100 @@
+/* ── Container ────────────────────────────────────────────────────────────── */
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.recent__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recent__title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-on-surface-variant);
+}
+
+.recent__clear-all {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--color-error);
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm, 4px);
+  transition: background 0.1s;
+}
+
+.recent__clear-all:hover {
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
+}
+
+/* ── Chips row ────────────────────────────────────────────────────────────── */
+.recent__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Chip ─────────────────────────────────────────────────────────────────── */
+.recent__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 99px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+  color: var(--color-on-surface);
+}
+
+.recent__chip:hover {
+  background: var(--color-surface-container-high);
+  border-color: var(--color-outline);
+}
+
+.recent__chip-query {
+  font-weight: 500;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent__chip-count {
+  font-size: 11px;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface-container-high);
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+
+.recent__chip-remove {
+  display: flex;
+  align-items: center;
+  color: var(--color-on-surface-variant);
+  padding: 2px;
+  border-radius: 50%;
+  transition: background 0.1s;
+  margin-left: 2px;
+}
+
+.recent__chip-remove:hover {
+  background: var(--color-outline-variant);
+  color: var(--color-on-surface);
+}

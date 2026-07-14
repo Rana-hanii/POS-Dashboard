@@ -1,0 +1,33 @@
+<div
+  class="toast-container"
+  aria-live="assertive"
+  aria-atomic="false"
+  aria-relevant="additions removals"
+  aria-label="Notifications"
+  role="log"
+>
+  @for (toast of toastService.queue(); track toast.id) {
+    <div
+      class="toast"
+      [class]="'toast--' + toast.type"
+      role="alert"
+      [attr.aria-label]="toast.title + ': ' + toast.body"
+    >
+      <span class="toast__icon" aria-hidden="true">
+        <lucide-icon [img]="iconFor(toast.type)" [size]="16" aria-hidden="true" />
+      </span>
+      <div class="toast__body">
+        <span class="toast__title">{{ toast.title }}</span>
+        <span class="toast__msg">{{ toast.body }}</span>
+      </div>
+      <button
+        class="toast__close"
+        (click)="toastService.dismiss(toast.id)"
+        [attr.aria-label]="'Dismiss: ' + toast.title"
+        type="button"
+      >
+        <lucide-icon [img]="CloseIcon" [size]="14" aria-hidden="true" />
+      </button>
+    </div>
+  }
+</div>

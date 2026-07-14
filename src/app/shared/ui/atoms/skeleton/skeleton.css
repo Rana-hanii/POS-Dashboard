@@ -1,0 +1,16 @@
+:host { display: block; }
+
+.skeleton {
+  display: block;
+  background-color: var(--color-surface-container);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton--text   { border-radius: var(--radius-sm); height: 14px; }
+.skeleton--rect   { border-radius: var(--radius-md); }
+.skeleton--circle { border-radius: var(--radius-full); }
+
+@keyframes skeleton-pulse {
+  0%, 100% { background-color: var(--color-surface-container); }
+  50%       { background-color: var(--color-surface-container-high); }
+}

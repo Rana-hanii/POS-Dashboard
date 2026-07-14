@@ -1,0 +1,59 @@
+<div class="kitchen-panel">
+
+  <!-- Busy Hours Chart -->
+  <div class="chart-card">
+    <div class="chart-card__header">
+      <h3 class="chart-card__title">Busy Hours</h3>
+      @if (facade.kitchenAnalytics()?.laborCostPercent) {
+        <span class="labor-badge">
+          Labor: {{ facade.kitchenAnalytics()!.laborCostPercent }}%
+        </span>
+      }
+    </div>
+
+    @if (facade.isLoading()) {
+      <div class="chart-skeleton"></div>
+    } @else if (!facade.kitchenAnalytics()) {
+      <p class="empty">No kitchen data available.</p>
+    } @else {
+      <apx-chart
+        [series]="busyHoursSeries(facade.kitchenAnalytics()!.busyHours.map(b => b.utilization))"
+        [chart]="barChart()"
+        [plotOptions]="barPlot"
+        [xaxis]="barXaxis(facade.kitchenAnalytics()!.busyHours.map(b => b.hour))"
+        [yaxis]="barYaxis()"
+        [grid]="barGrid()"
+        [colors]="chartColors()"
+        [dataLabels]="{ enabled: false }"
+      />
+    }
+  </div>
+
+  <!-- Top Margin Items -->
+  <div class="chart-card">
+    <h3 class="chart-card__title" style="margin-bottom:1rem">Top Margin Items</h3>
+    @if (facade.isLoading()) {
+      @for (_ of [1,2,3]; track _) {
+        <div class="skeleton-row"></div>
+      }
+    } @else if (!facade.kitchenAnalytics()) {
+      <p class="empty">No margin data available.</p>
+    } @else {
+      @for (item of facade.kitchenAnalytics()!.topMargins; track item.name) {
+        <div class="margin-item">
+          <div class="margin-item__info">
+            <span class="margin-item__name">{{ item.name }}</span>
+            <span class="margin-item__cat">{{ item.category }}</span>
+          </div>
+          <div class="margin-item__stats">
+            <span class="margin-item__percent">{{ item.marginPercent }}%</span>
+            <div class="margin-bar">
+              <div class="margin-bar__fill" [style.width.%]="item.marginPercent"></div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+</div>

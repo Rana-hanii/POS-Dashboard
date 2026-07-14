@@ -1,0 +1,215 @@
+<!-- Backdrop -->
+<div
+  class="drawer-backdrop"
+  [@backdropFade]
+  (click)="onClose()"
+  aria-hidden="true"
+></div>
+
+<!-- Panel -->
+<div
+  #drawerPanel
+  class="drawer-panel"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="'Order #' + order().orderNumber + ' details'"
+  tabindex="-1"
+  cdkTrapFocus
+  cdkTrapFocusAutoCapture
+  [@drawerSlide]
+>
+
+  <!-- ── Header ──────────────────────────────────────────────────────── -->
+  <header class="drawer-header">
+    <div class="drawer-header__info">
+      <span class="drawer-header__number">#{{ order().orderNumber }}</span>
+      <div class="drawer-header__badges">
+        <app-badge [variant]="channelVariant" size="sm">{{ channelLabel }}</app-badge>
+        @if (order().priority !== 'normal') {
+          <app-badge [variant]="priorityVariant" size="sm">{{ priorityLabel }}</app-badge>
+        }
+        @if (order().isCancelled) {
+          <app-badge variant="error" size="sm">Cancelled</app-badge>
+        }
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="drawer-header__close"
+      aria-label="Close order details"
+      (click)="onClose()"
+    >
+      <lucide-icon [img]="CloseIcon" size="18" aria-hidden="true" />
+    </button>
+  </header>
+
+  <!-- ── Scrollable body ─────────────────────────────────────────────── -->
+  <div class="drawer-body">
+
+    <!-- ── Customer Info ────────────────────────────────────────────── -->
+    <section class="drawer-section" aria-labelledby="section-customer">
+      <h3 id="section-customer" class="drawer-section__title">
+        <lucide-icon [img]="UserIcon" size="14" aria-hidden="true" />
+        Customer
+      </h3>
+
+      <div class="drawer-section__content info-grid">
+        <span class="info-grid__label">Name</span>
+        <span class="info-grid__value">{{ order().customerName }}</span>
+
+        @if (order().phoneNumber) {
+          <span class="info-grid__label">Phone</span>
+          <span class="info-grid__value">
+            <lucide-icon [img]="PhoneIcon" size="12" aria-hidden="true" />
+            {{ order().phoneNumber }}
+          </span>
+        }
+
+        <span class="info-grid__label">Table</span>
+        <span class="info-grid__value">{{ order().tableNumber }}</span>
+
+        <span class="info-grid__label">Server</span>
+        <span class="info-grid__value">{{ order().serverName }}</span>
+      </div>
+    </section>
+
+    <div class="drawer-divider" aria-hidden="true"></div>
+
+    <!-- ── Items ────────────────────────────────────────────────────── -->
+    <section class="drawer-section" aria-labelledby="section-items">
+      <h3 id="section-items" class="drawer-section__title">
+        <lucide-icon [img]="ChefIcon" size="14" aria-hidden="true" />
+        Order Items
+        <span class="drawer-section__badge">{{ order().itemCount }}</span>
+      </h3>
+
+      <ul class="items-list" role="list">
+        @for (item of order().items; track item.id) {
+          <li class="items-list__item" [class.items-list__item--done]="item.completed">
+            <div class="items-list__qty">{{ item.quantity }}×</div>
+            <div class="items-list__info">
+              <span class="items-list__name">{{ item.name }}</span>
+              @if (item.notes) {
+                <span class="items-list__notes">{{ item.notes }}</span>
+              }
+            </div>
+            <div class="items-list__price">
+              {{ formatItemPrice(item) }}
+            </div>
+          </li>
+        }
+      </ul>
+
+      <!-- Kitchen delay warning -->
+      @if ((order().kitchenDelayMinutes ?? 0) > 0) {
+        <div class="drawer-delay" role="alert">
+          <lucide-icon [img]="AlertIcon" size="14" aria-hidden="true" />
+          <span>Kitchen delay: {{ order().kitchenDelayMinutes }} min behind schedule</span>
+        </div>
+      }
+    </section>
+
+    <div class="drawer-divider" aria-hidden="true"></div>
+
+    <!-- ── AI Assistant Panel ───────────────────────────────────────── -->
+    <section class="drawer-section drawer-section--ai" aria-labelledby="section-ai">
+      <h3 id="section-ai" class="drawer-section__title">AI Assistant</h3>
+      <app-ai-panel [orderId]="order().id" />
+    </section>
+
+    <div class="drawer-divider" aria-hidden="true"></div>
+
+    <!-- ── Timeline ─────────────────────────────────────────────────── -->
+    <section class="drawer-section" aria-labelledby="section-timeline">
+      <h3 id="section-timeline" class="drawer-section__title">
+        <lucide-icon [img]="ClockIcon" size="14" aria-hidden="true" />
+        Timeline
+      </h3>
+
+      <ol class="timeline" aria-label="Order timeline">
+        @for (step of timeline(); track step.label) {
+          <li
+            class="timeline__step"
+            [class.timeline__step--done]="step.done"
+            [class.timeline__step--active]="step.active"
+          >
+            <div class="timeline__dot" aria-hidden="true">
+              @if (step.done) {
+                <lucide-icon [img]="CheckIcon" size="10" aria-hidden="true" />
+              }
+            </div>
+            <div class="timeline__content">
+              <span class="timeline__label">{{ step.label }}</span>
+              @if (step.time) {
+                <span class="timeline__time">{{ formatTime(step.time) }}</span>
+              } @else {
+                <span class="timeline__time timeline__time--pending">Pending</span>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <div class="drawer-divider" aria-hidden="true"></div>
+
+    <!-- ── Payment Summary ──────────────────────────────────────────── -->
+    <section class="drawer-section" aria-labelledby="section-payment">
+      <h3 id="section-payment" class="drawer-section__title">
+        <lucide-icon [img]="CardIcon" size="14" aria-hidden="true" />
+        Payment
+      </h3>
+
+      <div class="payment-summary">
+        <div class="payment-summary__row">
+          <span>Subtotal</span>
+          <span>{{ formattedSubtotal() }}</span>
+        </div>
+        <div class="payment-summary__row">
+          <span>Tax (8.5%)</span>
+          <span>{{ formattedTax() }}</span>
+        </div>
+        <div class="payment-summary__row">
+          <span>Service (15%)</span>
+          <span>{{ formattedService() }}</span>
+        </div>
+        <div class="payment-summary__divider" aria-hidden="true"></div>
+        <div class="payment-summary__row payment-summary__row--total">
+          <span>Total</span>
+          <span>{{ formattedTotal() }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Footer Actions ──────────────────────────────────────────────── -->
+  <footer class="drawer-footer">
+    @if (canCancel) {
+      <button
+        type="button"
+        class="drawer-action drawer-action--cancel"
+        [disabled]="isUpdating()"
+        aria-label="Cancel order #{{ order().orderNumber }}"
+        (click)="onCancel()"
+      >
+        Cancel Order
+      </button>
+    }
+
+    @if (canAdvance) {
+      <button
+        type="button"
+        class="drawer-action drawer-action--advance"
+        [disabled]="isUpdating()"
+        [attr.aria-label]="nextStatusLabel + ' for order #' + order().orderNumber"
+        (click)="onAdvance()"
+      >
+        @if (isUpdating()) {
+          <span class="drawer-action__spinner" aria-hidden="true"></span>
+        }
+        {{ nextStatusLabel }}
+      </button>
+    }
+  </footer>
+</div>

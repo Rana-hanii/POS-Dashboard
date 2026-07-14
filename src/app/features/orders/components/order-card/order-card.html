@@ -1,0 +1,138 @@
+<article
+  class="ui-card order-card"
+  role="article"
+  [class.order-card--selected]="isSelected()"
+  [class.order-card--updating]="isUpdating()"
+  [class.order-card--cancelled]="order().isCancelled"
+  [class.order-card--delayed]="hasDelay()"
+  [class.order-card--vip]="order().priority === 'vip'"
+  [attr.aria-label]="'Order #' + order().orderNumber + ' for ' + order().tableNumber"
+  [@cardAnimate]
+>
+  <!-- ── Header ──────────────────────────────────────────────────────── -->
+  <div class="order-card__header">
+    <div class="order-card__order-info">
+      <span class="order-card__number">#{{ order().orderNumber }}</span>
+
+      @if (order().priority !== 'normal') {
+        <app-badge [variant]="priorityConfig().variant" size="sm">
+          {{ priorityConfig().label }}
+        </app-badge>
+      }
+    </div>
+
+    <div class="order-card__badges">
+      <app-badge [variant]="channelConfig().variant" size="sm">
+        @if (order().channel === 'delivery') {
+          <lucide-icon [img]="TruckIcon" size="10" aria-hidden="true" />
+        } @else if (order().channel === 'takeaway') {
+          <lucide-icon [img]="PackageIcon" size="10" aria-hidden="true" />
+        } @else {
+          <lucide-icon [img]="DineIcon" size="10" aria-hidden="true" />
+        }
+        {{ channelConfig().label }}
+      </app-badge>
+    </div>
+  </div>
+
+  <!-- ── Customer & table ───────────────────────────────────────────── -->
+  <div class="order-card__customer">
+    <span class="order-card__customer-name">{{ order().customerName }}</span>
+    <span class="order-card__table">{{ order().tableNumber }}</span>
+  </div>
+
+  <!-- ── Stats row ──────────────────────────────────────────────────── -->
+  <div class="order-card__stats">
+    <span class="order-card__stat">
+      <lucide-icon [img]="PackageIcon" size="12" aria-hidden="true" />
+      {{ order().itemCount }} item{{ order().itemCount !== 1 ? 's' : '' }}
+    </span>
+
+    <span class="order-card__stat">
+      <lucide-icon [img]="ClockIcon" size="12" aria-hidden="true" />
+      {{ waitingMinutes() }} min
+    </span>
+
+    <span class="order-card__stat order-card__stat--total">
+      {{ formattedTotal() }}
+    </span>
+  </div>
+
+  <!-- ── Kitchen delay warning ──────────────────────────────────────── -->
+  @if (hasDelay()) {
+    <div class="order-card__delay" role="alert" aria-label="Kitchen delay warning">
+      <lucide-icon [img]="AlertIcon" size="12" aria-hidden="true" />
+      <span>{{ order().kitchenDelayMinutes }} min delay</span>
+    </div>
+  }
+
+  <!-- ── AI status chip ────────────────────────────────────────────── -->
+  <div
+    class="order-card__ai-chip"
+    [class]="'order-card__ai-chip--' + aiStatus()"
+    [attr.aria-label]="'AI analysis: ' + aiStatus()"
+  >
+    <lucide-icon [img]="AiIcon" size="11" aria-hidden="true" />
+
+    @if (aiStatus() === 'thinking' || aiStatus() === 'streaming') {
+      <span class="order-card__ai-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span>{{ aiStatus() === 'thinking' ? 'Analyzing…' : 'Generating…' }}</span>
+    } @else if (aiStatus() === 'completed') {
+      <lucide-icon [img]="AiCheckIcon" size="10" aria-hidden="true" />
+      <span>{{ aiConfidence() }}% confidence</span>
+    } @else if (aiStatus() === 'failed') {
+      <span>Analysis failed</span>
+    } @else {
+      <span>AI Ready</span>
+    }
+  </div>
+
+  <!-- ── Server & timestamp ─────────────────────────────────────────── -->
+  <div class="order-card__footer">
+    <span class="order-card__server">{{ order().serverName }}</span>
+    <span class="order-card__time">{{ relativeTime() }}</span>
+  </div>
+
+  <!-- ── Actions ────────────────────────────────────────────────────── -->
+  <div class="order-card__actions">
+    <button
+      type="button"
+      class="order-card__action order-card__action--details"
+      aria-label="View details for order #{{ order().orderNumber }}"
+      (click)="onViewDetails()"
+    >
+      Details
+    </button>
+
+    @if (canAdvance()) {
+      <button
+        type="button"
+        class="order-card__action order-card__action--advance"
+        [disabled]="isUpdating()"
+        [attr.aria-label]="nextLabel() + ' for order #' + order().orderNumber"
+        (click)="onAdvance()"
+      >
+        @if (isUpdating()) {
+          <span class="order-card__spinner" aria-hidden="true"></span>
+        } @else {
+          <lucide-icon [img]="NextIcon" size="12" aria-hidden="true" />
+        }
+        {{ nextLabel() }}
+      </button>
+    }
+
+    @if (order().status !== 'completed') {
+      <button
+        type="button"
+        class="order-card__action order-card__action--cancel"
+        [disabled]="isUpdating()"
+        [attr.aria-label]="'Cancel order #' + order().orderNumber"
+        (click)="onCancel()"
+      >
+        <lucide-icon [img]="CancelIcon" size="12" aria-hidden="true" />
+      </button>
+    }
+  </div>
+</article>

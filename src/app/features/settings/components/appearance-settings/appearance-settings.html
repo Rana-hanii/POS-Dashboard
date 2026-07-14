@@ -1,0 +1,42 @@
+<section class="settings-section">
+  <h2 class="settings-section__title">Appearance</h2>
+  <p class="settings-section__desc">Customize how the dashboard looks and feels.</p>
+
+  <!-- Theme -->
+  <div class="settings-field">
+    <label class="settings-label">Theme</label>
+    <div class="theme-grid" role="group" aria-label="Select theme">
+      @for (t of THEMES; track t.value) {
+        <button
+          type="button"
+          class="theme-card"
+          [class.theme-card--active]="facade.settings().theme === t.value"
+          (click)="facade.updateTheme(t.value)"
+          [attr.aria-pressed]="facade.settings().theme === t.value"
+        >
+          <lucide-icon [img]="t.icon" [size]="20" aria-hidden="true" />
+          <span>{{ t.label }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Density -->
+  <div class="settings-field">
+    <label class="settings-label">Density</label>
+    <div class="density-options" role="group" aria-label="Select density">
+      @for (d of DENSITIES; track d.value) {
+        <button
+          type="button"
+          class="density-option"
+          [class.density-option--active]="facade.settings().density === d.value"
+          (click)="facade.updateDensity(d.value)"
+          [attr.aria-pressed]="facade.settings().density === d.value"
+        >
+          <span class="density-option__label">{{ d.label }}</span>
+          <span class="density-option__desc">{{ d.desc }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>

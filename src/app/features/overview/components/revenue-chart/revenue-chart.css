@@ -1,0 +1,100 @@
+.chart-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  height: 100%;
+}
+
+.chart-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.chart-card__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chart-card__title {
+  font-size: var(--text-headline-sm);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.chart-card__subtitle {
+  font-size: var(--text-label-md);
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+/* Period toggle */
+.chart-card__toggle {
+  display: flex;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.chart-card__toggle-btn {
+  padding: 5px var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  font-weight: 600;
+  border: none;
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color            var(--duration-base) var(--ease-standard);
+  outline: none;
+}
+
+.chart-card__toggle-btn:focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: -2px;
+}
+
+.chart-card__toggle-btn--active {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.chart-card__toggle-btn:hover:not(.chart-card__toggle-btn--active) {
+  background-color: var(--color-surface-container-low);
+}
+
+/* Body — stacking context so skeleton and chart sit in the same space */
+.chart-card__body {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+}
+
+.chart-card__skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Chart host — always rendered, just invisible during load */
+.chart-card__apex {
+  width: 100%;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.chart-card__apex--hidden {
+  opacity: 0;
+  pointer-events: none;
+}

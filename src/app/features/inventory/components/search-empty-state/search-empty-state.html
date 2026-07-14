@@ -1,0 +1,46 @@
+<!-- ── Variant: error ──────────────────────────────────────────────────────── -->
+@if (facade.hasError()) {
+  <div class="empty empty--error" role="alert">
+    <div class="empty__icon">
+      <lucide-icon [img]="ErrorIcon" [size]="40" aria-hidden="true" />
+    </div>
+    <h3 class="empty__title">Something went wrong</h3>
+    <p class="empty__body">We couldn't load search results. Please check your connection and try again.</p>
+    <button class="empty__action" type="button" (click)="reset()">
+      Retry
+    </button>
+  </div>
+
+<!-- ── Variant: no results ─────────────────────────────────────────────────── -->
+} @else if (facade.hasActiveFilters()) {
+  <div class="empty empty--no-results" role="status">
+    <div class="empty__icon">
+      <lucide-icon [img]="NoResultIcon" [size]="40" aria-hidden="true" />
+    </div>
+    <h3 class="empty__title">No products found</h3>
+    <p class="empty__body">
+      Nothing matches <strong>"{{ facade.query() }}"</strong> with the current filters.
+      Try adjusting your search or clearing the filters.
+    </p>
+    <button class="empty__action" type="button" (click)="reset()">
+      Clear filters
+    </button>
+  </div>
+
+<!-- ── Variant: initial state ─────────────────────────────────────────────── -->
+} @else {
+  <div class="empty empty--initial" role="status" aria-label="Search to find products">
+    <div class="empty__icon">
+      <lucide-icon [img]="SearchIcon" [size]="40" aria-hidden="true" />
+    </div>
+    <h3 class="empty__title">Search the product catalog</h3>
+    <p class="empty__body">
+      Type a product name, SKU, barcode or category to get instant results.
+    </p>
+    <div class="empty__hints">
+      <span class="empty__hint">e.g. "Wagyu"</span>
+      <span class="empty__hint">e.g. "PST-881"</span>
+      <span class="empty__hint">e.g. "Pasta"</span>
+    </div>
+  </div>
+}

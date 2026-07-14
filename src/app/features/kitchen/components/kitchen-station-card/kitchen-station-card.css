@@ -1,0 +1,118 @@
+.station-card {
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-surface-container);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.station-card--overloaded {
+  border-color: var(--color-error);
+  animation: pulse-border 1.5s ease-in-out infinite;
+}
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-error) 40%, transparent); }
+  50%       { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-error) 20%, transparent); }
+}
+.station-card--offline { opacity: 0.55; }
+
+/* ── Ring ────────────────────────────────────────────────── */
+.station-card__ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.station-card__ring-icon { color: var(--color-primary); }
+.station-card__ring-pct {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  line-height: 1;
+}
+
+/* ── Info ────────────────────────────────────────────────── */
+.station-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  text-align: center;
+}
+.station-card__name {
+  margin: 0;
+  font-size: var(--text-body-md);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+.station-card__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.status--idle        { background: color-mix(in srgb, var(--color-neutral) 15%, transparent); color: var(--color-neutral); }
+.status--busy        { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); }
+.status--overloaded  { background: color-mix(in srgb, var(--color-error) 15%, transparent); color: var(--color-error); }
+.status--offline     { background: color-mix(in srgb, var(--color-neutral) 15%, transparent); color: var(--color-neutral); }
+.status--maintenance { background: color-mix(in srgb, var(--color-warning) 15%, transparent); color: var(--color-warning); }
+
+.station-card__stats {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  gap: 1px;
+}
+.station-card__completed {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-on-surface-variant);
+  opacity: 0.7;
+}
+
+/* ── Actions ─────────────────────────────────────────────── */
+.station-card__actions {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+}
+.sim-btn {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.sim-btn:hover { opacity: 0.8; }
+.sim-btn--danger {
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-error) 30%, transparent);
+  color: var(--color-error);
+}
+.sim-btn--ok {
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-success) 30%, transparent);
+  color: var(--color-success);
+}
+
+/* ── Skeleton ────────────────────────────────────────────── */
+.station-card--skeleton { opacity: 0.6; }
+.skeleton { background: var(--color-outline-variant); border-radius: var(--radius-sm); animation: pulse-fade 1.5s ease-in-out infinite; }
+.skeleton--ring { width: 72px; height: 72px; border-radius: 50%; }
+.skeleton-lines { display: flex; flex-direction: column; gap: 6px; width: 100%; align-items: center; }
+.skeleton--line { height: 12px; width: 80%; }
+.skeleton--short { width: 50%; }
