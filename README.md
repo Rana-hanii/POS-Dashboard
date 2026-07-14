@@ -2,6 +2,8 @@
 
 > A production-grade, enterprise-quality Point-of-Sale dashboard built with Angular 21, Angular Signals, and a fully-typed layered architecture. Designed as a reference implementation for senior frontend engineering.
 
+For the **hiring quest submission** (demo video and reviewer quick start), see **[SUBMISSION.md](./SUBMISSION.md)**.
+
 ---
 
 ## Table of Contents
