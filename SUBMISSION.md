@@ -20,7 +20,7 @@ Walkthrough of the implemented features:
 - AI order assistant & AI operations chat
 - Offline mode
 
-**[▶ Watch demo video](https://drive.google.com/file/d/1YoteO7Cwzscg1MBRrnmGICpVAzVZeg5K/view?usp=sharing)**
+**[▶ Watch demo video](https://drive.google.com/file/d/1yEsPlBx9mPx4A3n51US5mqOtgCQGUcT4/view?usp=sharing)**
 
 
 
